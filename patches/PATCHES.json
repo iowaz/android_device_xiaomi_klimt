@@ -220,14 +220,14 @@
     "project": "packages/apps/Evolver",
     "class": "personal",
     "purpose": "Owner-requested TrickyStore monitor controls: opt-in, 15/30/45 minute and 1/4/12/24 hour intervals, three notification policies, visible manual verification and schedule reset, shared system-owned operations, and en-US/pt-BR resources. Feature history consolidated to one keybox patch; final source tree unchanged.",
-    "base": "11fd4809147c77f6953f1d5002285ff5977c094d",
-    "base_tree": "3e8bc1a72edaeed70f1e05f2c3b0ea4aa2104b5f",
-    "final_tree": "545065ce3dd1aecabd86876fe3ad9653beb2aa24",
-    "final_head": "384f6983fa63a7d5b94679168c64e2d2da5521c3",
+    "base": "8012e3b5b50b5f51e010dd52d4efb9ac0a94007b",
+    "base_tree": "a44bedfe6da72d964e8bee236d4c780eeefa3e69",
+    "final_tree": "765c9a97b80c17a7a2484d88609e81b1ce521a2f",
+    "final_head": "396890ac66854897c1ae79e94290a8408e7a2e39",
     "patches": [
       {
         "file": "packages/apps/Evolver/0001-Evolver-Add-scheduled-keybox-monitoring-controls.patch",
-        "sha256": "799321167ca1e7e63a3c5ec28edc38adb9d17d5df6ebfeeeb3202e174589a8a7",
+        "sha256": "c748b01d6bf4008b490f6faaa161d413dd5eec327e9ebddf0c8e1836261adbc3",
         "class": "personal",
         "subject": "Evolver: Add scheduled keybox monitoring controls"
       }

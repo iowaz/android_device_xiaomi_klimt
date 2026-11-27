@@ -11,9 +11,9 @@ Includes the reviewed follow-up fixes; source tree unchanged by consolidation.
  res/values-en-rUS/klimt_keybox_monitor.xml    |   31 +
  res/values-pt-rBR/klimt_keybox_monitor.xml    |   31 +
  res/values/klimt_keybox_monitor.xml           |   31 +
- .../fragments/miscellaneous/TrickyStore.kt    | 1007 ++++-------------
+ .../fragments/miscellaneous/TrickyStore.kt    | 1005 ++++-------------
  .../miscellaneous/TrickyStoreContent.kt       |  142 ++-
- 5 files changed, 432 insertions(+), 810 deletions(-)
+ 5 files changed, 431 insertions(+), 809 deletions(-)
  create mode 100644 res/values-en-rUS/klimt_keybox_monitor.xml
  create mode 100644 res/values-pt-rBR/klimt_keybox_monitor.xml
  create mode 100644 res/values/klimt_keybox_monitor.xml
@@ -130,7 +130,7 @@ index 0000000000000000000000000000000000000000..a427910a3908f4a024a77b38a13c1434
 +    <string name="ts_monitor_no_replacement">No valid official replacement is available right now. The installed keybox was kept.</string>
 +</resources>
 diff --git a/src/org/evolution/settings/fragments/miscellaneous/TrickyStore.kt b/src/org/evolution/settings/fragments/miscellaneous/TrickyStore.kt
-index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b21a141840 100644
+index 4a7197f38a013add747502f8f1beece97d4f8620..3c740ed2dd8afbfc58eb0dab836cb5d3636df864 100644
 --- a/src/org/evolution/settings/fragments/miscellaneous/TrickyStore.kt
 +++ b/src/org/evolution/settings/fragments/miscellaneous/TrickyStore.kt
 @@ -10,6 +10,10 @@ import android.app.ActivityManager
@@ -175,9 +175,9 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -import android.util.Log
 +import kotlinx.coroutines.CancellationException
  import kotlinx.coroutines.Dispatchers
+ import kotlinx.coroutines.Job
  import kotlinx.coroutines.delay
- import kotlinx.coroutines.isActive
-@@ -65,14 +58,16 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -66,14 +59,16 @@ class TrickyStore : SettingsPreferenceFragment() {
  
      private enum class RevocationStatus {
          UNKNOWN, CHECKING, VALID, REVOKED, SUSPENDED, EXPIRING_SOON,
@@ -196,7 +196,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
      private var isKeyboxPickerOpen = false
  
      // Set by a manual keybox import; consumed once the revocation check that follows it
-@@ -87,7 +82,6 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -89,7 +84,6 @@ class TrickyStore : SettingsPreferenceFragment() {
      // ---- Trust anchors (SHA-256 of DER-encoded cert) ------------------------
  
      companion object {
@@ -204,7 +204,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
  
          private val PACKAGE_REGEX = Regex("""[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*""")
          private val TARGET_LINE_REGEX = Regex("""[A-Za-z0-9_]+(\.[A-Za-z0-9_]+)*\s*[?!-]?""")
-@@ -96,30 +90,9 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -98,30 +92,9 @@ class TrickyStore : SettingsPreferenceFragment() {
          // falls back to AUTO, so the UI refuses it rather than let it degrade silently.
          private val VALID_TARGET_MODES = setOf("AUTO", "LEAF_HACK", "GENERATE", "SKIP")
  
@@ -235,7 +235,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
          private const val KEYBOX_SOURCE_USER         = "user"
          private const val TARGET_KEY                 = TrickyStoreAppSettings.TARGET_KEY
          internal const val PATCH_KEY                 = "spoof_trickystore_patch"
-@@ -131,30 +104,12 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -133,31 +106,13 @@ class TrickyStore : SettingsPreferenceFragment() {
          private const val LAST_REVOCATION_STATUS_KEY = "spoof_trickystore_last_revocation_status"
          private const val LAST_REVOCATION_REASON_KEY = "spoof_trickystore_last_revocation_reason"
  
@@ -244,6 +244,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -        private val CACHE_TRUST_WINDOW_MS = TimeUnit.DAYS.toMillis(7)
  
          private const val TRICKYSTORE_ENABLED_KEY    = "spoof_trickystore_enabled"
+         private const val AUTO_TARGET_KEY            = "spoof_trickystore_auto_target"
          private const val DUCK_RKP_ENABLED_KEY       = "spoof_duck_rkp_enabled"
  
          private const val VENDING_PACKAGE            = "com.android.vending"
@@ -266,7 +267,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
  
          /**
           * Puts the spoofing settings back to a fresh-install state: the PIF
-@@ -194,25 +149,32 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -197,26 +152,33 @@ class TrickyStore : SettingsPreferenceFragment() {
          ActivityResultContracts.StartActivityForResult()
      ) { result ->
          isKeyboxPickerOpen = false
@@ -286,9 +287,10 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 +        }
          val uri = result.data?.data ?: return@registerForActivityResult
          val ctx = requireContext()
+         val generated = ui.rkpActive
          lifecycleScope.launch {
              try {
-                 val xml = withContext(Dispatchers.IO) { exportableKeybox(ctx) }
+                 val xml = withContext(Dispatchers.IO) { exportableKeybox(ctx, generated) }
 +                if (!canManageKeybox()) return@launch
                  withContext(Dispatchers.IO) {
                      ctx.contentResolver.openOutputStream(uri)?.use { stream ->
@@ -301,7 +303,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
              } catch (e: Exception) {
                  if (isAdded) {
                      toast(getString(R.string.ts_keybox_extract_failed, e.message ?: ""))
-@@ -235,69 +197,34 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -244,69 +206,34 @@ class TrickyStore : SettingsPreferenceFragment() {
          return xml
      }
  
@@ -387,7 +389,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
      private val targetPicker = registerForActivityResult(
          ActivityResultContracts.StartActivityForResult()
      ) { result ->
-@@ -364,6 +291,31 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -379,6 +306,31 @@ class TrickyStore : SettingsPreferenceFragment() {
  
          override fun onFetchKeybox() = fetchOfficialKeybox()
  
@@ -419,7 +421,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
          override fun onImportKeybox() {
              val intent = Intent(Intent.ACTION_OPEN_DOCUMENT).apply {
                  addCategory(Intent.CATEGORY_OPENABLE)
-@@ -374,6 +326,7 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -389,6 +341,7 @@ class TrickyStore : SettingsPreferenceFragment() {
          }
  
          override fun onExportKeybox() {
@@ -427,7 +429,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
              val intent = Intent(Intent.ACTION_CREATE_DOCUMENT).apply {
                  addCategory(Intent.CATEGORY_OPENABLE)
                  type = "text/xml"
-@@ -467,6 +420,8 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -482,6 +435,8 @@ class TrickyStore : SettingsPreferenceFragment() {
              "EXPIRING_SOON"  -> RevocationStatus.EXPIRING_SOON
              "CHAIN_INVALID"  -> RevocationStatus.CHAIN_INVALID
              "UNTRUSTED_ROOT" -> RevocationStatus.UNTRUSTED_ROOT
@@ -436,7 +438,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
              else             -> RevocationStatus.UNKNOWN
          }
          currentRevocationReason = Settings.Secure.getString(
-@@ -479,12 +434,23 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -494,12 +449,23 @@ class TrickyStore : SettingsPreferenceFragment() {
      override fun onResume() {
          super.onResume()
          refreshStatus()
@@ -465,17 +467,17 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
              checkKeyboxRevocation()
          } else {
              autoFetchIfNoKeybox()
-@@ -503,6 +469,7 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -518,6 +484,7 @@ class TrickyStore : SettingsPreferenceFragment() {
              requireContext().packageManager,
              TrickyStoreAppSettings.parseTargetList(Settings.Secure.getString(resolver, TARGET_KEY)),
          )
 +        refreshMonitorStatus()
          ui.enabled = isTrickyStoreEnabled
+         ui.autoTarget = Settings.System.getInt(resolver, AUTO_TARGET_KEY, 1) != 0
          ui.keyboxExists = keyboxExists
-         ui.targetCount = targets.size
-@@ -519,8 +486,12 @@ class TrickyStore : SettingsPreferenceFragment() {
- 
+@@ -536,8 +503,12 @@ class TrickyStore : SettingsPreferenceFragment() {
          ui.verificationSummary = buildVerificationSummary(targets)
+         refreshKeyboxDetails()
  
 -        applyRevocationUi(currentRevocationStatus, currentRevocationReason)
 -        updateFetchButtonState(keyboxExists)
@@ -487,8 +489,8 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 +        }
      }
  
-     private fun applyRevocationUi(status: RevocationStatus, reason: String = "") {
-@@ -530,6 +501,12 @@ class TrickyStore : SettingsPreferenceFragment() {
+     /**
+@@ -572,6 +543,12 @@ class TrickyStore : SettingsPreferenceFragment() {
  
          // Chip label, chip tone and the descriptive summary for each status.
          val (chip, tone, summary) = when (status) {
@@ -501,7 +503,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
              RevocationStatus.VALID -> Triple(
                  getString(R.string.ts_chip_valid), ExpressiveTone.Positive,
                  getString(R.string.ts_revocation_valid))
-@@ -553,7 +530,8 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -595,7 +572,8 @@ class TrickyStore : SettingsPreferenceFragment() {
                  getString(R.string.ts_revocation_checking))
              RevocationStatus.UNKNOWN -> Triple(
                  getString(R.string.ts_chip_unchecked), ExpressiveTone.Neutral,
@@ -511,7 +513,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
                          requireContext().contentResolver, KEYBOX_KEY).isNullOrEmpty())
                      getString(R.string.ts_revocation_not_yet_checked)
                  else
-@@ -563,7 +541,8 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -605,7 +583,8 @@ class TrickyStore : SettingsPreferenceFragment() {
          ui.revocationChip = chip
          ui.revocationTone = tone
          ui.revocationChecking = status == RevocationStatus.CHECKING
@@ -521,7 +523,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
          ui.revocationSummary = if (status == RevocationStatus.CHECKING || lastChecked == null)
              summary
          else
-@@ -587,642 +566,143 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -629,642 +608,143 @@ class TrickyStore : SettingsPreferenceFragment() {
          }
      }
  
@@ -956,9 +958,15 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -            null
 -        } finally {
 -            conn?.disconnect()
--        }
--    }
--
++            pendingKeyboxOperations--
++            if (operation == KeyboxMonitor.FETCH) pendingKeyboxFetches--
++            ui.fetching = pendingKeyboxFetches > 0
++            ui.revocationChecking = isCheckInProgress
++            if (!silent) toast(getString(R.string.ts_monitor_operation_failed))
++            refreshStatus()
+         }
+     }
+ 
 -    private fun parseRootsJson(raw: String): Set<X509Certificate>? = try {
 -        val array = org.json.JSONArray(raw)
 -        val factory = CertificateFactory.getInstance("X.509")
@@ -1012,14 +1020,58 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -        if (cachedAt == 0L ||
 -            System.currentTimeMillis() - cachedAt > CACHE_TRUST_WINDOW_MS) {
 -            return Pair(RevocationStatus.UNKNOWN, "")
--        }
++    private fun keyboxFailureMessage(failure: String): String = getString(when {
++        failure == "INVALID_KEYBOX" -> R.string.ts_monitor_bad_file
++        failure.startsWith("CANDIDATE_") -> R.string.ts_monitor_no_replacement
++        failure == "DISABLED" -> R.string.ts_monitor_disabled_operation
++        failure == "BUSY" || failure == "WORKER_BUSY" -> R.string.ts_monitor_busy
++        failure == "STATE_CHANGED" -> R.string.ts_monitor_state_changed
++        failure == "ACTIVATION_FAILED" -> R.string.ts_monitor_reload_incomplete
++        failure == "BACKUP_OR_INSTALL_FAILED" || failure == "STATE_WRITE_FAILED" -> R.string.ts_monitor_storage_failed
++        else -> R.string.ts_monitor_operation_failed
++    })
++
++    private fun refreshMonitorStatus() {
++        val resolver = requireContext().contentResolver
++        ui.monitorOwner = UserHandle.myUserId() == UserHandle.USER_SYSTEM
++        ui.monitorEnabled = Settings.Secure.getIntForUser(resolver,
++            KeyboxMonitor.ENABLED, 0, UserHandle.USER_SYSTEM) == 1
++        ui.monitorMinutes = KeyboxMonitor.normalizeMinutes(Settings.Secure.getIntForUser(resolver,
++            KeyboxMonitor.INTERVAL, KeyboxMonitor.DEFAULT_MINUTES, UserHandle.USER_SYSTEM))
++        ui.monitorNotifications = KeyboxMonitor.normalizeNotifications(Settings.Secure.getIntForUser(
++            resolver, KeyboxMonitor.NOTIFICATIONS, KeyboxMonitor.DEFAULT_NOTIFICATIONS,
++            UserHandle.USER_SYSTEM))
++        val next = Settings.Secure.getLongForUser(resolver,
++            KeyboxMonitor.NEXT, 0L, UserHandle.USER_SYSTEM)
++        ui.monitorSummary = when {
++            !ui.monitorEnabled -> getString(R.string.ts_monitor_off)
++            isDuckRkpEnabled() -> getString(R.string.ts_monitor_rkp_paused)
++            !isTrickyStoreEnabled -> getString(R.string.ts_monitor_paused)
++            Settings.Secure.getString(resolver, KEYBOX_KEY).isNullOrEmpty() ->
++                getString(R.string.ts_monitor_missing)
++            next > 0 -> getString(R.string.ts_monitor_next_check, formatTime(next))
++            else -> getString(R.string.ts_monitor_starting)
+         }
 -        val cachedSerial = Settings.Secure.getString(
 -            requireContext().contentResolver, CACHED_REVOKED_SERIALS_KEY)
 -        return if (!cachedSerial.isNullOrEmpty() && serials.contains(cachedSerial)) {
 -            Pair(RevocationStatus.SUSPENDED, "CACHED_OFFLINE")
 -        } else {
 -            Pair(RevocationStatus.UNKNOWN, "")
--        }
++        val rawReport = Settings.Secure.getString(resolver, KeyboxMonitor.REPORT) ?: ""
++        val rawKeybox = Settings.Secure.getString(resolver, KEYBOX_KEY)
++        val currentHash = KeyboxMonitor.keyboxHash(rawKeybox)
++        val report = runCatching { JSONObject(rawReport) }.getOrNull()
++        currentRevocationStatus = if (report != null &&
++            report.optString("hash") == currentHash) {
++            runCatching { RevocationStatus.valueOf(report.optString("status")) }
++                .getOrDefault(RevocationStatus.UNKNOWN)
++        } else RevocationStatus.UNKNOWN
++        currentRevocationReason = report?.optString("reason") ?: ""
++        if (currentRevocationStatus == RevocationStatus.EXPIRING_SOON &&
++            (report?.optLong("expiry") ?: 0) > 0) {
++            currentRevocationReason = formatTime(report!!.optLong("expiry"))
+         }
 -    }
 -
 -    // ---- Auto-fetch ---------------------------------------------------------
@@ -1037,30 +1089,28 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -            if (currentRevocationStatus == RevocationStatus.REVOKED ||
 -                currentRevocationStatus == RevocationStatus.SUSPENDED) {
 -                fetchOfficialKeybox(silent = true)
--            }
++        if (!isCheckInProgress) {
++            applyRevocationUi(currentRevocationStatus, currentRevocationReason)
++            if (currentRevocationStatus == RevocationStatus.UNKNOWN && report != null &&
++                report.optString("hash") == currentHash && report.optLong("confirmedAt") > 0) {
++                ui.revocationSummary += "\n" + getString(R.string.ts_monitor_last_confirmed,
++                    when (report.optString("confirmedStatus")) {
++                        "VALID" -> getString(R.string.ts_chip_valid)
++                        "EXPIRING_SOON" -> getString(R.string.ts_chip_expiring)
++                        "EXPIRED" -> getString(R.string.ts_monitor_expired)
++                        "REVOKED" -> getString(R.string.ts_revocation_revoked, "")
++                        "SUSPENDED" -> getString(R.string.ts_revocation_suspended, "")
++                        else -> getString(R.string.ts_monitor_unknown)
++                    }, formatTime(report.optLong("confirmedAt")))
+             }
 -            return
-+            pendingKeyboxOperations--
-+            if (operation == KeyboxMonitor.FETCH) pendingKeyboxFetches--
-+            ui.fetching = pendingKeyboxFetches > 0
-+            ui.revocationChecking = isCheckInProgress
-+            if (!silent) toast(getString(R.string.ts_monitor_operation_failed))
-+            refreshStatus()
++            updateFetchButtonState(!rawKeybox.isNullOrEmpty())
          }
 -        fetchOfficialKeybox(silent = true)
      }
  
 -    // ---- Official keybox fetch ----------------------------------------------
-+    private fun keyboxFailureMessage(failure: String): String = getString(when {
-+        failure == "INVALID_KEYBOX" -> R.string.ts_monitor_bad_file
-+        failure.startsWith("CANDIDATE_") -> R.string.ts_monitor_no_replacement
-+        failure == "DISABLED" -> R.string.ts_monitor_disabled_operation
-+        failure == "BUSY" || failure == "WORKER_BUSY" -> R.string.ts_monitor_busy
-+        failure == "STATE_CHANGED" -> R.string.ts_monitor_state_changed
-+        failure == "ACTIVATION_FAILED" -> R.string.ts_monitor_reload_incomplete
-+        failure == "BACKUP_OR_INSTALL_FAILED" || failure == "STATE_WRITE_FAILED" -> R.string.ts_monitor_storage_failed
-+        else -> R.string.ts_monitor_operation_failed
-+    })
- 
+-
 -    private fun fetchOfficialKeybox(silent: Boolean = false) {
 -        if (isDuckRkpEnabled()) {
 -            if (!silent) toast(getString(R.string.ts_rkp_fetch_disabled))
@@ -1086,55 +1136,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -                        conn.disconnect()
 -                    }
 -                }
-+    private fun refreshMonitorStatus() {
-+        val resolver = requireContext().contentResolver
-+        ui.monitorOwner = UserHandle.myUserId() == UserHandle.USER_SYSTEM
-+        ui.monitorEnabled = Settings.Secure.getIntForUser(resolver,
-+            KeyboxMonitor.ENABLED, 0, UserHandle.USER_SYSTEM) == 1
-+        ui.monitorMinutes = KeyboxMonitor.normalizeMinutes(Settings.Secure.getIntForUser(resolver,
-+            KeyboxMonitor.INTERVAL, KeyboxMonitor.DEFAULT_MINUTES, UserHandle.USER_SYSTEM))
-+        ui.monitorNotifications = KeyboxMonitor.normalizeNotifications(Settings.Secure.getIntForUser(
-+            resolver, KeyboxMonitor.NOTIFICATIONS, KeyboxMonitor.DEFAULT_NOTIFICATIONS,
-+            UserHandle.USER_SYSTEM))
-+        val next = Settings.Secure.getLongForUser(resolver,
-+            KeyboxMonitor.NEXT, 0L, UserHandle.USER_SYSTEM)
-+        ui.monitorSummary = when {
-+            !ui.monitorEnabled -> getString(R.string.ts_monitor_off)
-+            isDuckRkpEnabled() -> getString(R.string.ts_monitor_rkp_paused)
-+            !isTrickyStoreEnabled -> getString(R.string.ts_monitor_paused)
-+            Settings.Secure.getString(resolver, KEYBOX_KEY).isNullOrEmpty() ->
-+                getString(R.string.ts_monitor_missing)
-+            next > 0 -> getString(R.string.ts_monitor_next_check, formatTime(next))
-+            else -> getString(R.string.ts_monitor_starting)
-+        }
-+        val rawReport = Settings.Secure.getString(resolver, KeyboxMonitor.REPORT) ?: ""
-+        val rawKeybox = Settings.Secure.getString(resolver, KEYBOX_KEY)
-+        val currentHash = KeyboxMonitor.keyboxHash(rawKeybox)
-+        val report = runCatching { JSONObject(rawReport) }.getOrNull()
-+        currentRevocationStatus = if (report != null &&
-+            report.optString("hash") == currentHash) {
-+            runCatching { RevocationStatus.valueOf(report.optString("status")) }
-+                .getOrDefault(RevocationStatus.UNKNOWN)
-+        } else RevocationStatus.UNKNOWN
-+        currentRevocationReason = report?.optString("reason") ?: ""
-+        if (currentRevocationStatus == RevocationStatus.EXPIRING_SOON &&
-+            (report?.optLong("expiry") ?: 0) > 0) {
-+            currentRevocationReason = formatTime(report!!.optLong("expiry"))
-+        }
-+        if (!isCheckInProgress) {
-+            applyRevocationUi(currentRevocationStatus, currentRevocationReason)
-+            if (currentRevocationStatus == RevocationStatus.UNKNOWN && report != null &&
-+                report.optString("hash") == currentHash && report.optLong("confirmedAt") > 0) {
-+                ui.revocationSummary += "\n" + getString(R.string.ts_monitor_last_confirmed,
-+                    when (report.optString("confirmedStatus")) {
-+                        "VALID" -> getString(R.string.ts_chip_valid)
-+                        "EXPIRING_SOON" -> getString(R.string.ts_chip_expiring)
-+                        "EXPIRED" -> getString(R.string.ts_monitor_expired)
-+                        "REVOKED" -> getString(R.string.ts_revocation_revoked, "")
-+                        "SUSPENDED" -> getString(R.string.ts_revocation_suspended, "")
-+                        else -> getString(R.string.ts_monitor_unknown)
-+                    }, formatTime(report.optLong("confirmedAt")))
-             }
+-            }
 -
 -            if (!silent) updateFetchButtonState(keyboxExists = true)
 -            if (!isAdded) return@launch
@@ -1240,10 +1242,9 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
 -                    }
 -                }
 -            )
-+            updateFetchButtonState(!rawKeybox.isNullOrEmpty())
-         }
-     }
- 
+-        }
+-    }
+-
 -    // ---- Cooldown helpers ---------------------------------------------------
 -
 -    private fun isNoValidCooldownActive(): Boolean {
@@ -1282,7 +1283,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
      private fun getLastFetchedFormatted(): String? {
          val millis = Settings.Secure.getLong(
              requireContext().contentResolver, LAST_FETCHED_KEY, 0L)
-@@ -1256,29 +736,7 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -1298,29 +778,7 @@ class TrickyStore : SettingsPreferenceFragment() {
          ui.dialog = TsDialog.DeleteKeybox
      }
  
@@ -1313,7 +1314,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
  
      /**
       * Offers to clear Play Store data once per manual keybox import, after its revocation check.
-@@ -1401,39 +859,8 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -1443,39 +901,8 @@ class TrickyStore : SettingsPreferenceFragment() {
          Settings.Secure.getString(
              requireContext().contentResolver, KEYBOX_SOURCE_KEY) == KEYBOX_SOURCE_USER
  
@@ -1354,7 +1355,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
      private fun isPatchDateStale(patchDate: String): Boolean {
          val dateRe = Regex("""\d{4}-\d{2}-\d{2}""")
          val trimmed = patchDate.trim()
-@@ -1461,6 +888,7 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -1503,6 +930,7 @@ class TrickyStore : SettingsPreferenceFragment() {
              repeatOnLifecycle(Lifecycle.State.RESUMED) {
                  while (isActive) {
                      refreshDuckRkp()
@@ -1362,7 +1363,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
                      delay(1500)
                  }
              }
-@@ -1576,7 +1004,8 @@ class TrickyStore : SettingsPreferenceFragment() {
+@@ -1622,7 +1050,8 @@ class TrickyStore : SettingsPreferenceFragment() {
      }
  
      private fun formatTime(millis: Long): String =
@@ -1373,7 +1374,7 @@ index 837be7f45a03b637ef90cd8222cd6fa9ef65e833..7482f843b9cefbf67021e0d8c39fe3b2
      // ---- Misc ---------------------------------------------------------------
  
 diff --git a/src/org/evolution/settings/fragments/miscellaneous/TrickyStoreContent.kt b/src/org/evolution/settings/fragments/miscellaneous/TrickyStoreContent.kt
-index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8d4d45f52 100644
+index 6be74c3f7494aa2ebb9693180c34e3d1d696ec37..7c8541d03b8a979c04b63b3585e590cbd9f4d941 100644
 --- a/src/org/evolution/settings/fragments/miscellaneous/TrickyStoreContent.kt
 +++ b/src/org/evolution/settings/fragments/miscellaneous/TrickyStoreContent.kt
 @@ -5,6 +5,8 @@
@@ -1406,7 +1407,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
      var enabled by mutableStateOf(true)
      var keyboxExists by mutableStateOf(false)
      var targetCount by mutableStateOf(0)
-@@ -76,6 +85,11 @@ internal class TsUiState {
+@@ -80,6 +89,11 @@ internal class TsUiState {
  
  internal interface TsActions {
      fun onEnabledChange(enabled: Boolean)
@@ -1418,7 +1419,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
      fun onFetchKeybox()
      fun onImportKeybox()
      fun onExportKeybox()
-@@ -132,7 +146,7 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
+@@ -137,7 +151,7 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
              Column {
                  Spacer(Modifier.height(SettingsSpace.extraSmall6))
  
@@ -1427,7 +1428,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
                      ExpressivePrimaryAction(
                          text = stringResource(R.string.ts_fetch_keybox),
                          icon = Icons.Rounded.CloudDownload,
-@@ -155,36 +169,29 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
+@@ -160,36 +174,29 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
                      }
                      Spacer(Modifier.height(SettingsSpace.extraSmall2))
                  }
@@ -1447,7 +1448,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
                              ExpressiveAction(
                                  stringResource(R.string.action_export),
                                  Icons.Rounded.Save,
-                                 enabled = state.keyboxExists,
+                                 enabled = state.keyboxExists || state.rkpActive,
                                  onClick = actions::onExportKeybox,
                              ),
 -                        )
@@ -1476,7 +1477,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
                  if (state.rkpSupported) {
                      ExpressiveGroup(title = stringResource(R.string.ts_rkp_title)) {
                          item {
-@@ -214,7 +221,7 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
+@@ -219,7 +226,7 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
                      }
                  }
  
@@ -1485,7 +1486,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
                      ExpressiveGroup(title = stringResource(R.string.ts_keybox_management)) {
                          item {
                              ExpressiveNavRow(
-@@ -225,6 +232,45 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
+@@ -230,6 +237,45 @@ internal fun TrickyStoreContent(state: TsUiState, actions: TsActions) {
                                  enabled = !state.revocationChecking,
                                  onClick = actions::onCheckRevocation,
                              )
@@ -1531,7 +1532,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
                          }
                      }
                  }
-@@ -272,6 +318,47 @@ private fun TsDialogs(state: TsUiState, actions: TsActions) {
+@@ -382,6 +428,47 @@ private fun TsDialogs(state: TsUiState, actions: TsActions) {
      val dismiss = { state.dialog = null }
      when (val dialog = state.dialog) {
          null -> Unit
@@ -1579,7 +1580,7 @@ index de2ad9bf3c21895d3796d8c2c5b8153913138ff9..61ef108d3124acff9a1e65eca0161be8
          TsDialog.DeleteKeybox -> ExpressiveConfirmDialog(
              title = stringResource(R.string.ts_delete_keybox_title),
              message = stringResource(R.string.ts_delete_keybox_message),
-@@ -431,3 +518,16 @@ private fun TsPatchDateDialog(
+@@ -541,3 +628,16 @@ private fun TsPatchDateDialog(
          },
      )
  }
