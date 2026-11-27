@@ -29,7 +29,7 @@ index 490fe0c8b890f2b04247049f7d3c7fd7229cb7d5..0259c3230ee19d2c906ef429fe0f62fa
          "librecovery_ui",
      ],
 diff --git a/recovery.cpp b/recovery.cpp
-index 859e60caecc3af42a6524359b5aa84007ecea69b..275d5f427dc26e9087bc07171619e612ccfc8edd 100644
+index 690f8bd63d8b012c77a9b18444b1873d19357c28..d801a7876fb76d9991fa86813bd12f76009bc459 100644
 --- a/recovery.cpp
 +++ b/recovery.cpp
 @@ -43,6 +43,7 @@
@@ -40,7 +40,7 @@ index 859e60caecc3af42a6524359b5aa84007ecea69b..275d5f427dc26e9087bc07171619e612
  #include <fs_mgr/roots.h>
  #include <volume_manager/VolumeManager.h>
  #include <ziparchive/zip_archive.h>
-@@ -952,7 +953,7 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
+@@ -966,7 +967,7 @@ Device::BuiltinAction start_recovery(Device* device, const std::vector<std::stri
    std::string ver = android::base::GetProperty("ro.modversion", "");
  
    std::vector<std::string> title_lines = {

@@ -43,10 +43,10 @@
     "project": "build/soong",
     "class": "klimt",
     "purpose": "Allow the MIUI boot jar packages (miui, miui.*) on the boot class path (klimt, since evox15) and stop gen_build_prop.py writing ro.lineage.device and ro.evolution.device (personal, evox20).",
-    "base": "541d7c2ccbb7c6cfdf370da58314a8dd03607a5f",
-    "base_tree": "1860d8f87387fa0f2298a6000a842ae133175496",
-    "final_tree": "16f6c1a29c6b28ddaca08f0e8644487da5a1bfaf",
-    "final_head": "463bdc3cea0169c04ce6c72ec5de80c30d2f393f",
+    "base": "b64e9a3b0ae8d143edfe62d7585c7de7916445ab",
+    "base_tree": "775094c7f759cc773056a121c736d8c9ad189155",
+    "final_tree": "acbe81c83f0487d36aa4c268d55e26c22153affe",
+    "final_head": "cf49011c6f82183122eead15ce93bf74c9ce7449",
     "patches": [
       {
         "file": "build/soong/0001-klimt-Retain-MIUI-boot-jar-package-allowance-on-Evox.patch",
@@ -83,10 +83,10 @@
     "project": "vendor/lineage",
     "class": "personal",
     "purpose": "Pass the Evolution X build info to Soong as build constants (evolution-build-info) instead of writing ro.evolution.* props; the lineage-sdk, Settings, Updater, recovery and build/soong personal patches depend on it (evox20).",
-    "base": "027d6ca5c3886230532963d4d3313f7621f6d999",
-    "base_tree": "21c0cea3241dd65f0a97ace4e9b62d436bc7e13a",
-    "final_tree": "2f5b55877ee5567f0b8142a7a13298521aba8f61",
-    "final_head": "3a3bba387b93edff9d128f5067b0f8d52a66b0f2",
+    "base": "ad4838d577e68eacf0b82a2927719e746d5c3573",
+    "base_tree": "50e89a4c781330d76bfa080b01783f536a0c4a40",
+    "final_tree": "edd9123794680951196be7e4305035ec5361cf7b",
+    "final_head": "4ff0b36439784d5a13b38d32794074754e5bfd4f",
     "patches": [
       {
         "file": "vendor/lineage/0001-evolution-Pass-build-info-to-Soong-instead-of-ro.evo.patch",
@@ -100,10 +100,10 @@
     "project": "lineage-sdk",
     "class": "personal",
     "purpose": "Build.EVOLUTION_VERSION and EVOLUTION_DISPLAY_VERSION come from the evolution-build-info constants instead of the removed ro.evolution.* props (evox20).",
-    "base": "11cdf5957c4f86419e69f2905a47343412e71ce3",
-    "base_tree": "6636ed46641fae956269353fb34f8f74dd06165f",
-    "final_tree": "91295f7e351f71862a4e33e1cc3ef79ff2e9c90f",
-    "final_head": "d8d584f05d064f98c97b135d6edece57fe0ab55b",
+    "base": "88060e7a4a2c45b40f53ceaab18e1e808b8b3396",
+    "base_tree": "bc6e9aaa2d0748b280f2cf42b0424357c12190d2",
+    "final_tree": "4ad8a24f54e5788f1f7b6b6cb98b0c81c3bef65d",
+    "final_head": "c940128d045a4d49e282481e5c864dbade916370",
     "patches": [
       {
         "file": "lineage-sdk/0001-sdk-Take-the-Evolution-X-versions-from-build-constan.patch",
@@ -123,10 +123,10 @@
     "project": "packages/apps/Settings",
     "class": "personal",
     "purpose": "The model page takes the build type and device name from the evolution-build-info constants instead of the removed props (evox20, ported to ModelPageController in evox27).",
-    "base": "9269c7d0ce642d724f41b3113d3798177a35c23e",
-    "base_tree": "20d5be25e237614aeea7138793fcc3479cd730f8",
-    "final_tree": "2cb422408cb097aaa1e80b71256fd85292eaca3c",
-    "final_head": "7f039e16b4924e739f0fb5a928277a4c6737297b",
+    "base": "dcc09e238ee4e178e3c87dacee404506f2a1b6e0",
+    "base_tree": "8b58dc83ffeaf4b900164044eb9beb58876b51a9",
+    "final_tree": "0545d65e9aaab85b38ed282ce684432c568dedbd",
+    "final_head": "8034f00cbadc480a79854c7750eb4f8f280deba5",
     "patches": [
       {
         "file": "packages/apps/Settings/0001-ModelPageController-Take-the-build-type-and-device-f.patch",
@@ -140,10 +140,10 @@
     "project": "packages/apps/Updater",
     "class": "personal",
     "purpose": "The Updater takes the device name for its OTA and changelog URLs from the evolution-build-info constant instead of ro.evolution.device (evox20, ported to the Kotlin Updater in evox27).",
-    "base": "71aa0b8361217f686377a63a110fe45899dd7e21",
+    "base": "be3c6c9a3b4e47da71ba391490d13fd12ad3ae87",
     "base_tree": "fc012c97aa6b517c0613fd955fbfa2fc61986f43",
     "final_tree": "f759a1a7c94d8dcd96a5a7141fe6952b00c2e4c6",
-    "final_head": "a2b13ada44a46014768748843bf922cf15a29b81",
+    "final_head": "3083e8576055ff77d5b39b4d947b4ccc689f2737",
     "patches": [
       {
         "file": "packages/apps/Updater/0001-Updater-Take-the-device-name-from-a-build-constant.patch",
@@ -157,14 +157,14 @@
     "project": "bootable/recovery",
     "class": "personal",
     "purpose": "The recovery menu title takes the Evolution X version from <evolution/build_info.h> instead of the removed ro.evolution.build.version (evox20).",
-    "base": "65c99a82880b04a98923819293b3f31a5b7f02ee",
-    "base_tree": "e2ae3965fc6bc7fd7ff8d44b98b6234f43a0246d",
-    "final_tree": "449af5b8328e8c57e434e31524c6e3c80356f5b4",
-    "final_head": "45fcb8334127d97669157e9194394861604bba87",
+    "base": "7b91de6e4ca09f1be596a69f45a51764b0a56e45",
+    "base_tree": "a6739572f7c2a67521bf2310aa3c4936c1eabd9a",
+    "final_tree": "cc353238cc15bef0b02ffb0c32e617d028d49710",
+    "final_head": "3333c82248850a1bf866b90e6e7e7604c9f27c1d",
     "patches": [
       {
         "file": "bootable/recovery/0001-recovery-Take-the-Evolution-X-version-from-a-build-c.patch",
-        "sha256": "d4c004c43498a82a154213764adb886ab149764fd6e7b50cc2879b698698814f",
+        "sha256": "32c79389a06aa8b1c800513f15d0d4cf0ac58e013fb924fd5766548a91f9f76a",
         "class": "personal",
         "subject": "recovery: Take the Evolution X version from a build constant"
       }
@@ -174,10 +174,10 @@
     "project": "frameworks/base",
     "class": "personal",
     "purpose": "The package manager's upgrade digest (PackagePartitions.FINGERPRINT) also includes ro.build.date.utc, because klimt reports a fixed stock Xiaomi fingerprint; without it a new build is not an upgrade and keeps a stale package parser cache (evox27). SystemUI keeps the charging animation off the always-on display instead of drawing at 120 Hz while the phone dozes on the charger (owner's request after the 2026-11-04 log review). Owner-requested scheduled keybox monitoring, validated official recovery and notifications (2026-11-13). The 20261113.2 follow-up adds configurable notification policy, shared/manual deadline handling, bounded isolated cleanup, a read-only operation engine and en-US/pt-BR resources. Feature history consolidated to one keybox patch; final source tree unchanged.",
-    "base": "50c91f9fd7c3f866227e14f822c41fe0544949bf",
-    "base_tree": "750a424f96007e63553dd9f9221f250a9b9bf9b7",
-    "final_tree": "58d0ffa83d05e60c3ba0ef8c2146e8c75ed4d74c",
-    "final_head": "c132dbf8d0a25036605fc3afaee525195c0149cb",
+    "base": "604611c7e3f8f125e473b5b942619f9f2ac3e024",
+    "base_tree": "0e44d33bf29e0d19c4314fc9fbb757c289b2c6c9",
+    "final_tree": "01afa078babc65c9a83e8dc0b7cc49d3d20f8b89",
+    "final_head": "65186195f42267be1dc47afa7f3e2d027f3f5dae",
     "patches": [
       {
         "file": "frameworks/base/0001-PackagePartitions-Include-the-build-time-in-the-upgr.patch",
@@ -193,7 +193,7 @@
       },
       {
         "file": "frameworks/base/0003-TrickyStore-Add-scheduled-keybox-monitoring-and-vali.patch",
-        "sha256": "d1dd490de3fd2e0e8abdef40b2849be7a93115628efe8599a8542d522ef9c85d",
+        "sha256": "8b6475ba13082974dfac51718a18b019ddd1a7ffafa7d9ee448f3925e4c25672",
         "class": "personal",
         "subject": "TrickyStore: Add scheduled keybox monitoring and validated recovery"
       }
@@ -203,10 +203,10 @@
     "project": "device/lineage/sepolicy",
     "class": "personal",
     "purpose": "A user build drops the adbroot domain and its rules, which only serve the adb_root binary that user builds do not ship; Duck Detector flags adbd -> adbroot and the valid u:r:adbroot:s0 context otherwise (20261105 scan).",
-    "base": "8f007c032dc5d93a17a506b134a829e68a5d9bed",
-    "base_tree": "9e85ce87c2687b4710b70b2236bd274beed50454",
-    "final_tree": "bd09782c24ef8b5d40a92ba9f3c04349561c46c9",
-    "final_head": "1c6a191aef17ec7bf4a531e6547d420174503e57",
+    "base": "6c64b83ba6a570887ef3e251b1851473fe7f35e1",
+    "base_tree": "0fb9ee3d300894593fb2be0c0ab958cd2b0dc2a7",
+    "final_tree": "1cc9cfaf05c5b36ba700925826c6a00ccdb2f812",
+    "final_head": "48530a6376b818493fe2fc0f8a09d77e5202d850",
     "patches": [
       {
         "file": "device/lineage/sepolicy/0001-sepolicy-Keep-the-adb-root-policy-and-domain-to-debu.patch",

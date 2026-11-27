@@ -266,10 +266,10 @@ index 79025774c32ddc50c497b3d0a399c99577846fa5..acafed05cc60629294a066b32d4ab0ff
          mContext.enforceCallingOrSelfPermission(android.Manifest.permission.WRITE_SECURE_SETTINGS,
                  "Device RKP requires WRITE_SECURE_SETTINGS");
 diff --git a/services/core/java/com/android/server/spoof/AxSpoofManager.java b/services/core/java/com/android/server/spoof/AxSpoofManager.java
-index f2f5abea2a25059b1e7fe21618bc5628ab7238f4..343d7cf3e861d0126cdbc67034ebb24093f13bc1 100644
+index d03efb88f4bc29a53da652817d2caae06b479094..d71a63f0bd9d2872e3f727406eaa814871d087e6 100644
 --- a/services/core/java/com/android/server/spoof/AxSpoofManager.java
 +++ b/services/core/java/com/android/server/spoof/AxSpoofManager.java
-@@ -103,8 +103,6 @@ public class AxSpoofManager implements IAxSpoofManager {
+@@ -104,8 +104,6 @@ public class AxSpoofManager implements IAxSpoofManager {
  
      private static final String KEYBOX_SOURCE_KEY = "spoof_trickystore_keybox_source";
      private static final String KEYBOX_SOURCE_USER = "user";
@@ -278,7 +278,7 @@ index f2f5abea2a25059b1e7fe21618bc5628ab7238f4..343d7cf3e861d0126cdbc67034ebb240
  
      private static final String VENDING_PACKAGE = "com.android.vending";
      private static final String[] GMS_FAMILY = {
-@@ -170,6 +168,10 @@ public class AxSpoofManager implements IAxSpoofManager {
+@@ -171,6 +169,10 @@ public class AxSpoofManager implements IAxSpoofManager {
      private ContentObserver mObserver;
      private volatile boolean mReady = false;
      private volatile DuckRkpManager mDuckRkp;
@@ -289,7 +289,7 @@ index f2f5abea2a25059b1e7fe21618bc5628ab7238f4..343d7cf3e861d0126cdbc67034ebb240
  
      public AxSpoofManager() {
          mHandlerThread = new HandlerThread("AxSpoofManager");
-@@ -185,6 +187,8 @@ public class AxSpoofManager implements IAxSpoofManager {
+@@ -186,6 +188,8 @@ public class AxSpoofManager implements IAxSpoofManager {
              return;
          }
          mResolver = mContext.getContentResolver();
@@ -298,7 +298,7 @@ index f2f5abea2a25059b1e7fe21618bc5628ab7238f4..343d7cf3e861d0126cdbc67034ebb240
  
          mDuckRkp = new DuckRkpManager(mContext, mHandler, this::onDuckRkpChanged);
          for (String key : WATCHED_KEYS) {
-@@ -263,6 +267,7 @@ public class AxSpoofManager implements IAxSpoofManager {
+@@ -264,6 +268,7 @@ public class AxSpoofManager implements IAxSpoofManager {
          scheduleTensorSpoofExpiry();
  
          mReady = true;
@@ -306,7 +306,7 @@ index f2f5abea2a25059b1e7fe21618bc5628ab7238f4..343d7cf3e861d0126cdbc67034ebb240
          Log.i(TAG, "AxSpoofManager ready");
      }
  
-@@ -636,77 +641,9 @@ public class AxSpoofManager implements IAxSpoofManager {
+@@ -638,77 +643,9 @@ public class AxSpoofManager implements IAxSpoofManager {
          Log.i(TAG, "Auto-refreshed Pixel fingerprint: " + matched.model);
      }
  
@@ -387,7 +387,7 @@ index f2f5abea2a25059b1e7fe21618bc5628ab7238f4..343d7cf3e861d0126cdbc67034ebb240
      }
  
      /**
-@@ -738,21 +675,15 @@ public class AxSpoofManager implements IAxSpoofManager {
+@@ -740,21 +677,15 @@ public class AxSpoofManager implements IAxSpoofManager {
          }
      }
  
