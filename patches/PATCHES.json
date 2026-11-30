@@ -97,29 +97,6 @@
     ]
   },
   {
-    "project": "lineage-sdk",
-    "class": "personal",
-    "purpose": "Build.EVOLUTION_VERSION and EVOLUTION_DISPLAY_VERSION come from the evolution-build-info constants instead of the removed ro.evolution.* props (evox20).",
-    "base": "88060e7a4a2c45b40f53ceaab18e1e808b8b3396",
-    "base_tree": "bc6e9aaa2d0748b280f2cf42b0424357c12190d2",
-    "final_tree": "4ad8a24f54e5788f1f7b6b6cb98b0c81c3bef65d",
-    "final_head": "c940128d045a4d49e282481e5c864dbade916370",
-    "patches": [
-      {
-        "file": "lineage-sdk/0001-sdk-Take-the-Evolution-X-versions-from-build-constan.patch",
-        "sha256": "61e63bd9d84207e086d8cbb32f063e68450300be7ccedf3e2e19187211e01ff7",
-        "class": "personal",
-        "subject": "sdk: Take the Evolution X versions from build constants"
-      },
-      {
-        "file": "lineage-sdk/0002-sdk-Say-where-the-Evolution-X-versions-come-from.patch",
-        "sha256": "ece5a6b3dda121f674c8e64fcdebeb4fb83a252382456d98a00e4554594468b9",
-        "class": "personal",
-        "subject": "sdk: Say where the Evolution X versions come from"
-      }
-    ]
-  },
-  {
     "project": "packages/apps/Settings",
     "class": "personal",
     "purpose": "The model page takes the build type and device name from the evolution-build-info constants instead of the removed props (evox20, ported to ModelPageController in evox27).",
