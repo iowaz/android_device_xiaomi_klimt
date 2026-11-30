@@ -15,7 +15,7 @@ Co-Authored-By: Claude Opus 5.5 <noreply@anthropic.com>
  2 files changed, 6 insertions(+), 4 deletions(-)
 
 diff --git a/Android.bp b/Android.bp
-index 51234ec2a8fe3ddeb9a31c2d9337ae27396a26b6..ee726d0300492418ae65406a10357dacfb269f28 100644
+index 047ef0cfa102a7fe7599afa0df29130fd3d1e176..d157568894675a54e430e8ed8ab255865ef86974 100644
 --- a/Android.bp
 +++ b/Android.bp
 @@ -58,6 +58,8 @@ android_library {

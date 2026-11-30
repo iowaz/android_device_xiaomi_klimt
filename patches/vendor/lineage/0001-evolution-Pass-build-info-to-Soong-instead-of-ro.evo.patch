@@ -141,10 +141,10 @@ index fb4e3a46f6a964a50845411747de21fe2be40508..31c086e82bc8af3bb32e81afb9c4ad49
 +$(call soong_config_set,evolution_build_info,version,$(PRODUCT_VERSION_MAJOR).$(PRODUCT_VERSION_MINOR))
 +$(call soong_config_set,evolution_build_info,display_version,$(LINEAGE_DISPLAY_VERSION))
 diff --git a/prebuilt/common/bin/backuptool.sh b/prebuilt/common/bin/backuptool.sh
-index 853b8a703a2387a3b8c2edf09840bcf2de9490c7..59ad8edd95665f95f3e404396071e3bfa23f2ac0 100755
+index 3f8c13a7860d6f3ced2356df5e257af7767ca206..c3cd205193e3da2570493e503c07680b45bf66f9 100755
 --- a/prebuilt/common/bin/backuptool.sh
 +++ b/prebuilt/common/bin/backuptool.sh
-@@ -55,7 +55,7 @@ if [ ! -r $$P/etc/build.prop ] && [ ! -r $S/build.prop ]; then
+@@ -55,7 +55,7 @@ if [ ! -r $P/etc/build.prop ] && [ ! -r $S/build.prop ]; then
    echo "Backup/restore is not possible. Partition is probably empty"
    return 1
  fi

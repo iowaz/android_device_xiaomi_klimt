@@ -43,10 +43,10 @@
     "project": "build/soong",
     "class": "klimt",
     "purpose": "Allow the MIUI boot jar packages (miui, miui.*) on the boot class path (klimt, since evox15) and stop gen_build_prop.py writing ro.lineage.device and ro.evolution.device (personal, evox20).",
-    "base": "b64e9a3b0ae8d143edfe62d7585c7de7916445ab",
-    "base_tree": "775094c7f759cc773056a121c736d8c9ad189155",
-    "final_tree": "acbe81c83f0487d36aa4c268d55e26c22153affe",
-    "final_head": "cf49011c6f82183122eead15ce93bf74c9ce7449",
+    "base": "a4dae383dc2e03536f7185306124961d6feaf173",
+    "base_tree": "7d5659e23fd3a92ee4d2219a31cb09b312f61bd8",
+    "final_tree": "9c788a904e02bfee21a5a561f52f507d7a76f53e",
+    "final_head": "f7f3dc8cf7dd910b6602bb17475c8c4eee63bfff",
     "patches": [
       {
         "file": "build/soong/0001-klimt-Retain-MIUI-boot-jar-package-allowance-on-Evox.patch",
@@ -83,14 +83,14 @@
     "project": "vendor/lineage",
     "class": "personal",
     "purpose": "Pass the Evolution X build info to Soong as build constants (evolution-build-info) instead of writing ro.evolution.* props; the lineage-sdk, Settings, Updater, recovery and build/soong personal patches depend on it (evox20).",
-    "base": "ad4838d577e68eacf0b82a2927719e746d5c3573",
-    "base_tree": "50e89a4c781330d76bfa080b01783f536a0c4a40",
-    "final_tree": "edd9123794680951196be7e4305035ec5361cf7b",
-    "final_head": "4ff0b36439784d5a13b38d32794074754e5bfd4f",
+    "base": "1cf91c04bc2a7061c52339b39b9107d89a032ac4",
+    "base_tree": "52f2ac9b1b01c56b365d4b2c3cea97a7d848ba15",
+    "final_tree": "0bb8293a65d18fb46aa25becdc41e977b381727e",
+    "final_head": "6ec9bbe31f4a2043014d9928227188bf10cb4535",
     "patches": [
       {
         "file": "vendor/lineage/0001-evolution-Pass-build-info-to-Soong-instead-of-ro.evo.patch",
-        "sha256": "83b5340eb1189a982ed6f15b301eba95a48bdffeb2d539e3c490bc4a8e3a1c8d",
+        "sha256": "8df13234afdf0c67c08a232c954f94a64cb5557c16c94364adac48aa98f999ee",
         "class": "personal",
         "subject": "evolution: Pass build info to Soong instead of ro.evolution props"
       }
@@ -100,14 +100,14 @@
     "project": "packages/apps/Settings",
     "class": "personal",
     "purpose": "The model page takes the build type and device name from the evolution-build-info constants instead of the removed props (evox20, ported to ModelPageController in evox27).",
-    "base": "dcc09e238ee4e178e3c87dacee404506f2a1b6e0",
-    "base_tree": "8b58dc83ffeaf4b900164044eb9beb58876b51a9",
-    "final_tree": "0545d65e9aaab85b38ed282ce684432c568dedbd",
-    "final_head": "8034f00cbadc480a79854c7750eb4f8f280deba5",
+    "base": "70e2cbfb504549ac544c8d5c7a277688baca4c88",
+    "base_tree": "86a596286036c91344a10db618a4d57c977696f8",
+    "final_tree": "80316b7db006bd9fd014e2c08b4058cc9f36da34",
+    "final_head": "df714688b15fb27f4b971943851ae37944392b9e",
     "patches": [
       {
         "file": "packages/apps/Settings/0001-ModelPageController-Take-the-build-type-and-device-f.patch",
-        "sha256": "6abec3eab8bcbee8a39f93e63ab9eac8b9690fe2ded65f7fc769eee7a287aa7e",
+        "sha256": "2bdf590598f9a06f94970c84f7f24a34df638442b0ac833ce2a8d4a1ab85c635",
         "class": "personal",
         "subject": "ModelPageController: Take the build type and device from build constants"
       }
@@ -151,10 +151,10 @@
     "project": "frameworks/base",
     "class": "personal",
     "purpose": "The package manager's upgrade digest (PackagePartitions.FINGERPRINT) also includes ro.build.date.utc, because klimt reports a fixed stock Xiaomi fingerprint; without it a new build is not an upgrade and keeps a stale package parser cache (evox27). SystemUI keeps the charging animation off the always-on display instead of drawing at 120 Hz while the phone dozes on the charger (owner's request after the 2026-11-04 log review). Owner-requested scheduled keybox monitoring, validated official recovery and notifications (2026-11-13). The 20261113.2 follow-up adds configurable notification policy, shared/manual deadline handling, bounded isolated cleanup, a read-only operation engine and en-US/pt-BR resources. Feature history consolidated to one keybox patch; final source tree unchanged.",
-    "base": "604611c7e3f8f125e473b5b942619f9f2ac3e024",
-    "base_tree": "0e44d33bf29e0d19c4314fc9fbb757c289b2c6c9",
-    "final_tree": "01afa078babc65c9a83e8dc0b7cc49d3d20f8b89",
-    "final_head": "65186195f42267be1dc47afa7f3e2d027f3f5dae",
+    "base": "b6387c25495e8bc59dc243804351e9009dab7537",
+    "base_tree": "f71df7ea5363f6212b6828b06a90146d7506da88",
+    "final_tree": "67303d010cb1ff110d7346dd1210edfe6ac97f99",
+    "final_head": "8e2285ecddaa356df1c48dc469ac5daeb8216f2c",
     "patches": [
       {
         "file": "frameworks/base/0001-PackagePartitions-Include-the-build-time-in-the-upgr.patch",
@@ -197,10 +197,10 @@
     "project": "packages/apps/Evolver",
     "class": "personal",
     "purpose": "Owner-requested TrickyStore monitor controls: opt-in, 15/30/45 minute and 1/4/12/24 hour intervals, three notification policies, visible manual verification and schedule reset, shared system-owned operations, and en-US/pt-BR resources. Feature history consolidated to one keybox patch; final source tree unchanged.",
-    "base": "8012e3b5b50b5f51e010dd52d4efb9ac0a94007b",
-    "base_tree": "a44bedfe6da72d964e8bee236d4c780eeefa3e69",
-    "final_tree": "765c9a97b80c17a7a2484d88609e81b1ce521a2f",
-    "final_head": "396890ac66854897c1ae79e94290a8408e7a2e39",
+    "base": "32da1102767e9f0fc2767a46481117d106ebe180",
+    "base_tree": "bf9fe0b6c350ab1c2f8a2b045b808bfdf1c33cbf",
+    "final_tree": "0b0eeab4c9fbdc252a8963e374197aef3c90c022",
+    "final_head": "1d609338a64474e5d77316059edc156a06c66fdd",
     "patches": [
       {
         "file": "packages/apps/Evolver/0001-Evolver-Add-scheduled-keybox-monitoring-controls.patch",
