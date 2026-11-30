@@ -1,0 +1,33 @@
+From 0000000000000000000000000000000000000000 Mon Sep 17 00:00:00 2001
+From: Diogo Casteluber Laass <4793368+iowaz@users.noreply.github.com>
+Date: Mon, 30 Nov 2026 14:32:43 -0300
+Subject: [PATCH] SettingsProvider: Redact untracked calls using the existing
+ caller policy
+
+---
+ .../com/android/providers/settings/SettingsProvider.java    | 6 ++----
+ 1 file changed, 2 insertions(+), 4 deletions(-)
+
+diff --git a/packages/SettingsProvider/src/com/android/providers/settings/SettingsProvider.java b/packages/SettingsProvider/src/com/android/providers/settings/SettingsProvider.java
+index 472b8a214804b308616662009fac4b6700bed5cd..e7e845b48efec293f2d341196ad18f9681b1dd58 100644
+--- a/packages/SettingsProvider/src/com/android/providers/settings/SettingsProvider.java
++++ b/packages/SettingsProvider/src/com/android/providers/settings/SettingsProvider.java
+@@ -2953,16 +2953,14 @@ public class SettingsProvider extends ContentProvider {
+ 
+     private Bundle packageValueForCallResult(int type, @NonNull String name, int userId,
+             int deviceId, @Nullable Setting setting, boolean trackingGeneration) {
++        String value = getEffectiveValue(setting, getRedactedSettingsMap(type));
+         if (!trackingGeneration) {
+             if (setting == null || setting.isNull()) {
+                 return NULL_SETTING_BUNDLE;
+             }
+-            return Bundle.forPair(Settings.NameValueTable.VALUE, setting.getValue());
++            return Bundle.forPair(Settings.NameValueTable.VALUE, value);
+         }
+         Bundle result = new Bundle();
+-        ArrayMap<String, String> redactedSettingsMap = getRedactedSettingsMap(type);
+-
+-        String value = getEffectiveValue(setting, redactedSettingsMap);
+         result.putString(Settings.NameValueTable.VALUE, value);
+ 
+         synchronized (mLock) {

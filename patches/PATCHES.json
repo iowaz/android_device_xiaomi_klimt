@@ -150,11 +150,11 @@
   {
     "project": "frameworks/base",
     "class": "personal",
-    "purpose": "The package manager's upgrade digest (PackagePartitions.FINGERPRINT) also includes ro.build.date.utc, because klimt reports a fixed stock Xiaomi fingerprint; without it a new build is not an upgrade and keeps a stale package parser cache (evox27). SystemUI keeps the charging animation off the always-on display instead of drawing at 120 Hz while the phone dozes on the charger (owner's request after the 2026-11-04 log review). Owner-requested scheduled keybox monitoring, validated official recovery and notifications (2026-11-13). The 20261113.2 follow-up adds configurable notification policy, shared/manual deadline handling, bounded isolated cleanup, a read-only operation engine and en-US/pt-BR resources. Feature history consolidated to one keybox patch; final source tree unchanged.",
+    "purpose": "The package manager's upgrade digest (PackagePartitions.FINGERPRINT) also includes ro.build.date.utc, because klimt reports a fixed stock Xiaomi fingerprint; without it a new build is not an upgrade and keeps a stale package parser cache (evox27). SystemUI keeps the charging animation off the always-on display instead of drawing at 120 Hz while the phone dozes on the charger (owner's request after the 2026-11-04 log review). Owner-requested scheduled keybox monitoring, validated official recovery and notifications (2026-11-13). The 20261113.2 follow-up adds configurable notification policy, shared/manual deadline handling, bounded isolated cleanup, a read-only operation engine and en-US/pt-BR resources. Feature history consolidated to one keybox patch; final source tree unchanged. SettingsProvider applies the caller-aware redaction policy to untracked value reads.",
     "base": "b6387c25495e8bc59dc243804351e9009dab7537",
     "base_tree": "f71df7ea5363f6212b6828b06a90146d7506da88",
-    "final_tree": "67303d010cb1ff110d7346dd1210edfe6ac97f99",
-    "final_head": "8e2285ecddaa356df1c48dc469ac5daeb8216f2c",
+    "final_tree": "4afb5783f730aac07ca016a78b85e93b20b8052f",
+    "final_head": "8365646fbdfc95ce8c44b9fa507e95047fa94094",
     "patches": [
       {
         "file": "frameworks/base/0001-PackagePartitions-Include-the-build-time-in-the-upgr.patch",
@@ -173,6 +173,12 @@
         "sha256": "8b6475ba13082974dfac51718a18b019ddd1a7ffafa7d9ee448f3925e4c25672",
         "class": "personal",
         "subject": "TrickyStore: Add scheduled keybox monitoring and validated recovery"
+      },
+      {
+        "file": "frameworks/base/0004-SettingsProvider-Redact-untracked-calls-using-the-ex.patch",
+        "sha256": "5a813b37ff8cfb979b7948d362d25fa867c242f36c03294b56ebea45d2656d54",
+        "class": "personal",
+        "subject": "SettingsProvider: Redact untracked calls using the existing caller policy"
       }
     ]
   },
@@ -207,6 +213,23 @@
         "sha256": "c748b01d6bf4008b490f6faaa161d413dd5eec327e9ebddf0c8e1836261adbc3",
         "class": "personal",
         "subject": "Evolver: Add scheduled keybox monitoring controls"
+      }
+    ]
+  },
+  {
+    "project": "bionic",
+    "class": "klimt",
+    "purpose": "Read service.adb.root through the normal property path.",
+    "base": "96b445cd646fa57df5226fd0567c8624b9c086b3",
+    "base_tree": "a013ec017d0e2be8242ac2b662dcb3375304db94",
+    "final_tree": "f9d7356175067bd181d2a6f52c8b17c781d676c0",
+    "final_head": "b4098e3029649a0ec23e639bceb305ea277a56c5",
+    "patches": [
+      {
+        "file": "bionic/0001-klimt-Read-service.adb.root-without-a-libc-override.patch",
+        "sha256": "b8071b512a6643539532bf0b93501bbe23602f57a58b74f5735fead9985e7a72",
+        "class": "klimt",
+        "subject": "klimt: Read service.adb.root without a libc override"
       }
     ]
   }

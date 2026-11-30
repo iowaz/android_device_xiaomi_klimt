@@ -52,7 +52,6 @@ PRODUCT_BUILD_PROP_OVERRIDES += \
     BuildSystemDesc="klimt_global-user 17 OS3.3.260806.171839609 OS3.0.335.0.XOSMIXM release-keys" \
     BuildFingerprint=$(KLIMT_BUILD_FINGERPRINT) \
     BuildSystemFingerprint=$(KLIMT_BUILD_FINGERPRINT) \
-    Platform_security_patch=2026-10-05 \
     BuildHostname=pangu-build-component-system-247-r6kfm \
     BuildUsername=builder \
     Platform_version_known_codenames=Base,Base11,Cupcake,Donut,Eclair,Eclair01,EclairMr1,Froyo,Gingerbread,GingerbreadMr1,Honeycomb,HoneycombMr2,IceCreamSandwich,IceCreamSandwichMr1,JellyBean,JellyBeanMr1,JellyBeanMr2,Kitkat,KitkatWatch,Lollipop,LollipopMr1,M,N,NMr1,O,OMr1,P,Q,R,S,Sv2,Tiramisu,UpsideDownCake,VanillaIceCream,Baklava,CinnamonBun
