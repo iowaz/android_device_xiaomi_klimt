@@ -1539,7 +1539,7 @@ odm/etc/camera/svq_config.json
 odm/etc/camera/uw.bin
 odm/etc/camera/xiaomiSceneDetection.xml
 odm/etc/camera/xiaomismartaeconfig.json
-vendor/etc/camera/mt6899/gma_custom.xml
+vendor/etc/camera/mt6899/gma_custom.xml|e7831a45f5d1cb915e668988242a953f5f152a4e
 vendor/etc/camera/mt6991/gma_custom.xml
 vendor/etc/camera/af_class_all.dla
 vendor/etc/camera/af_class_human.dla
