@@ -44,22 +44,9 @@ the lineage-sdk, Settings, Updater, recovery and build/soong patches read, so th
 | device/lineage/sepolicy | sepolicy: Keep the adb root policy and domain to debuggable builds | A user build ships no `adb_root` (vendor/lineage installs it only with `WITH_SU`), yet its policy declared the `adbroot` domain and allowed `adbd -> adbroot` binder calls. Duck Detector's SELinux check reads both from an app (20261105 scan). The domain and its rules go into userdebug and eng builds only; the exec, data and service types stay for the contexts files. Not part of the identity layer and independent of the other patches |
 | frameworks/base | PackagePartitions: Include the build time in the upgrade fingerprint | klimt reports a fixed stock Xiaomi fingerprint, so without `ro.build.date.utc` in the digest a new build does not count as an upgrade and keeps a stale package parser cache. Keep it while the device keeps the fixed fingerprint |
 
-| frameworks/base | TrickyStore: Add scheduled keybox monitoring and validated recovery | Owner-requested exact-interval checks, certificate/revocation status notifications, private backup and validated official replacement using the manual activation path (2026-11-13) |
-| packages/apps/Evolver | Evolver: Add scheduled keybox monitoring controls | Opt-in switch, 15/30/45 minute and 1/2/12 hour choices, next check and shared manual/system-service operations; must ship with the framework patch |
-
-The 20261113.2 follow-up adds one framework and one Evolver patch. It restores manual
-loading feedback, reanchors the schedule after manual checks, shares the configured deadline
-with the upstream screen-resume check, adds 4h/24h intervals and three notification policies
-(default: failed recovery only), and supplies en-US/pt-BR resources. The first 17 patches
-are unchanged. Both ROM patch series must ship together.
-
-The keybox feature is now consolidated into **two patches total**: one in
-`frameworks/base` and one in `packages/apps/Evolver`. The complete bundle has 17 patches
-in 12 projects; the other 15 patches are unchanged. Both resulting source trees are
-identical to the reviewed 20261113.2 source. Each consolidated series was replayed twice
-with the canonical apply code using a sparse checkout. Historical release tags/snapshots
-retain their original patch series. The cancelled build is not resumed; a future build
-needs fresh preparation for the consolidated commit identities.
+The scheduled keybox monitor (one frameworks/base and one Evolver patch, 20261113 to 20261204.3) was
+dropped at the owner's request on 2026-12-04: the owner no longer uses TrickyStore. Evolution X's own
+keybox support is unchanged. The bundle has 15 patches in 11 projects.
 
 ## Layout
 
