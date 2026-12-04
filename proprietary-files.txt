@@ -530,6 +530,7 @@ vendor/lib64/mt6991/libcamalgo.lsc.so;SYMLINK=vendor/lib64/libcamalgo.lsc.so
 vendor/lib64/mt6991/libcamalgo.mcnr.so;SYMLINK=vendor/lib64/libcamalgo.mcnr.so
 vendor/lib64/mt6991/libcamalgo.mfnr.so;SYMLINK=vendor/lib64/libcamalgo.mfnr.so
 vendor/lib64/mt6991/libcamalgo.n3d.so;SYMLINK=vendor/lib64/libcamalgo.n3d.so
+vendor/lib64/mt6991/libn3d_tuning.so;SYMLINK=vendor/lib64/libn3d_tuning.so
 vendor/lib64/mt6991/libcamalgo.platform2.so;SYMLINK=vendor/lib64/libcamalgo.platform2.so
 vendor/lib64/mt6991/libcamalgo.rmg.so;SYMLINK=vendor/lib64/libcamalgo.rmg.so
 vendor/lib64/mt6991/libcamalgo.rotate.so;SYMLINK=vendor/lib64/libcamalgo.rotate.so
@@ -1539,7 +1540,7 @@ odm/etc/camera/svq_config.json
 odm/etc/camera/uw.bin
 odm/etc/camera/xiaomiSceneDetection.xml
 odm/etc/camera/xiaomismartaeconfig.json
-vendor/etc/camera/mt6899/gma_custom.xml|e7831a45f5d1cb915e668988242a953f5f152a4e
+vendor/etc/camera/mt6899/gma_custom.xml|d03cb731b48e36453a0659598e502234f089b94b|e7831a45f5d1cb915e668988242a953f5f152a4e
 vendor/etc/camera/mt6991/gma_custom.xml
 vendor/etc/camera/af_class_all.dla
 vendor/etc/camera/af_class_human.dla
@@ -1638,7 +1639,7 @@ vendor/etc/init/vendor.mediatek.hardware.mms-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
 vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml
-vendor/lib64/egl/mt6991/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|c868877d092fae263dbbfbe425baa7a911f945a3|c4a9587736646adce8037248430f300b24c5e887
+vendor/lib64/egl/mt6991/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so
 vendor/lib64/egl/libGLES_meow.so
 vendor/lib64/egl/libMEOW_data.so
 vendor/lib64/egl/libMEOW_gift.so
