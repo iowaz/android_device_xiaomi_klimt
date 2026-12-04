@@ -26,10 +26,10 @@
     "project": "frameworks/native",
     "class": "klimt",
     "purpose": "libui asks the MediaTek mapper once whether it lists SMPTE 2094-50 metadata instead of failing and logging on every buffer (evox13).",
-    "base": "dfe5f014b7b2f38af8318edb8704c175f8ba6bc2",
-    "base_tree": "863da187d3f258cdd75786530ccf7650d3611b45",
-    "final_tree": "905077f6e145e961f08ea8f4473c00bb7e0576b0",
-    "final_head": "47c9cdd07e6af62aaccc9db8219628f3def6807c",
+    "base": "26e400c7a75fcb73b80fda10fe6172f1371962a4",
+    "base_tree": "c443c2474911743921d38374c3f7c1450ceb3aff",
+    "final_tree": "8a91a22820c58a9ec51e30009cbb2ba9465db9ed",
+    "final_head": "8025a4640d27270a1201c3d6cc16b43fff21a881",
     "patches": [
       {
         "file": "frameworks/native/0001-libui-Preserve-the-supported-SMPTE2094_50-metadata-g.patch",
@@ -83,14 +83,14 @@
     "project": "vendor/lineage",
     "class": "personal",
     "purpose": "Pass the Evolution X build info to Soong as build constants (evolution-build-info) instead of writing ro.evolution.* props; the lineage-sdk, Settings, Updater, recovery and build/soong personal patches depend on it (evox20).",
-    "base": "1cf91c04bc2a7061c52339b39b9107d89a032ac4",
-    "base_tree": "52f2ac9b1b01c56b365d4b2c3cea97a7d848ba15",
-    "final_tree": "0bb8293a65d18fb46aa25becdc41e977b381727e",
-    "final_head": "6ec9bbe31f4a2043014d9928227188bf10cb4535",
+    "base": "bad2c0e7428ba1a1aaca12c79f2654443f758133",
+    "base_tree": "f8b5ec87aef9b41acbe4b345a1a4135bc64febd3",
+    "final_tree": "f27289d32e30d0cda6d7f894c12384a2c1512c9a",
+    "final_head": "740657908dda6fdfeb0e6691701b0264d03b7c09",
     "patches": [
       {
         "file": "vendor/lineage/0001-evolution-Pass-build-info-to-Soong-instead-of-ro.evo.patch",
-        "sha256": "8df13234afdf0c67c08a232c954f94a64cb5557c16c94364adac48aa98f999ee",
+        "sha256": "7058ac173a69d74b11751cd736abf4703fe7f5130f031c7a05853e8cd0b16d07",
         "class": "personal",
         "subject": "evolution: Pass build info to Soong instead of ro.evolution props"
       }
@@ -100,14 +100,14 @@
     "project": "packages/apps/Settings",
     "class": "personal",
     "purpose": "The model page takes the build type and device name from the evolution-build-info constants instead of the removed props (evox20, ported to ModelPageController in evox27).",
-    "base": "70e2cbfb504549ac544c8d5c7a277688baca4c88",
-    "base_tree": "86a596286036c91344a10db618a4d57c977696f8",
-    "final_tree": "80316b7db006bd9fd014e2c08b4058cc9f36da34",
-    "final_head": "df714688b15fb27f4b971943851ae37944392b9e",
+    "base": "fff0f0e24c02b566bf3b4f5a4b7c98668230afbd",
+    "base_tree": "1afab35b283be873b2e6dfdac6efe53536064009",
+    "final_tree": "235f042f4fd6267f6471e0c0ee1e89c356103aba",
+    "final_head": "4d4c2821efd39ad61f0a6c47f422e6514c4a4673",
     "patches": [
       {
         "file": "packages/apps/Settings/0001-ModelPageController-Take-the-build-type-and-device-f.patch",
-        "sha256": "2bdf590598f9a06f94970c84f7f24a34df638442b0ac833ce2a8d4a1ab85c635",
+        "sha256": "aa54d827853cec1f17c7cd2507a1c420d7ea34a2502f158b37646378fb451186",
         "class": "personal",
         "subject": "ModelPageController: Take the build type and device from build constants"
       }
@@ -117,10 +117,10 @@
     "project": "packages/apps/Updater",
     "class": "personal",
     "purpose": "The Updater takes the device name for its OTA and changelog URLs from the evolution-build-info constant instead of ro.evolution.device (evox20, ported to the Kotlin Updater in evox27).",
-    "base": "be3c6c9a3b4e47da71ba391490d13fd12ad3ae87",
-    "base_tree": "fc012c97aa6b517c0613fd955fbfa2fc61986f43",
-    "final_tree": "f759a1a7c94d8dcd96a5a7141fe6952b00c2e4c6",
-    "final_head": "3083e8576055ff77d5b39b4d947b4ccc689f2737",
+    "base": "13b2d7f095838503ef5718d5e8af722be37471d9",
+    "base_tree": "9066ae82f1f2985e281ece879fe8af0236f058a5",
+    "final_tree": "37fd906021cc92b356607b25348c4ac9b7890eb0",
+    "final_head": "ac40a779246da43feec4f30d1637605013b13210",
     "patches": [
       {
         "file": "packages/apps/Updater/0001-Updater-Take-the-device-name-from-a-build-constant.patch",
@@ -151,10 +151,10 @@
     "project": "frameworks/base",
     "class": "personal",
     "purpose": "The package manager's upgrade digest (PackagePartitions.FINGERPRINT) also includes ro.build.date.utc, because klimt reports a fixed stock Xiaomi fingerprint; without it a new build is not an upgrade and keeps a stale package parser cache (evox27). SystemUI keeps the charging animation off the always-on display instead of drawing at 120 Hz while the phone dozes on the charger (owner's request after the 2026-11-04 log review). SettingsProvider applies the caller-aware redaction policy to untracked value reads.",
-    "base": "b6387c25495e8bc59dc243804351e9009dab7537",
-    "base_tree": "f71df7ea5363f6212b6828b06a90146d7506da88",
-    "final_tree": "af2099d5977d04d0e7229b6b2a1b8dc64c5faf01",
-    "final_head": "8a8498f8d89310360441d7ac4a237908fcf638f1",
+    "base": "9d392caa878b11551cb78d775b41451ab67f9705",
+    "base_tree": "08de11c50b09b435d8d60f3a815fdbe640c7a2e4",
+    "final_tree": "9b5f776865f56b22389dfe375c34828196f24e93",
+    "final_head": "84e9df934771facbddefa91b2c7bf9d0588df22c",
     "patches": [
       {
         "file": "frameworks/base/0001-PackagePartitions-Include-the-build-time-in-the-upgr.patch",
@@ -180,10 +180,10 @@
     "project": "device/lineage/sepolicy",
     "class": "personal",
     "purpose": "A user build drops the adbroot domain and its rules, which only serve the adb_root binary that user builds do not ship; Duck Detector flags adbd -> adbroot and the valid u:r:adbroot:s0 context otherwise (20261105 scan).",
-    "base": "6c64b83ba6a570887ef3e251b1851473fe7f35e1",
-    "base_tree": "0fb9ee3d300894593fb2be0c0ab958cd2b0dc2a7",
-    "final_tree": "1cc9cfaf05c5b36ba700925826c6a00ccdb2f812",
-    "final_head": "48530a6376b818493fe2fc0f8a09d77e5202d850",
+    "base": "7396669759c5b0be726c99e12e304e9548564be3",
+    "base_tree": "26ea6ae5f2c34775bd16d8cbf89f4e844f6b7fd5",
+    "final_tree": "d87289d450606c6b03e3fc3f53312a4771b6a969",
+    "final_head": "1e4c0f37f3979ef02ce626bac00b2ce5efe4806a",
     "patches": [
       {
         "file": "device/lineage/sepolicy/0001-sepolicy-Keep-the-adb-root-policy-and-domain-to-debu.patch",
