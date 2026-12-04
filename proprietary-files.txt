@@ -1,8 +1,8 @@
-# Unpinned blobs from klimt_global-user 15 AP3A.240905.015.A2 OS3.0.335.0.XOSMIXM release-keys
+# Blobs from klimt OS4.0.7.0.XOSEUXM (vendor/odm OS4.0.7.0.XOSMI, AP3A.240905.015.A2); entries pinned with |sha1 are kept at OS3.0.335.0.XOSMIXM
 
 # Audio
-system_ext/bin/hw/android.hardware.audio.parameter_parser.service
-system_ext/etc/init/android.hardware.audio.parameter_parser.service.rc
+system_ext/bin/hw/android.hardware.audio.parameter_parser.service|356a80c00013dd64c3039f5e36325762e6d62962
+system_ext/etc/init/android.hardware.audio.parameter_parser.service.rc|80e1f083c407eb65b81e0c81d0f2d567fc52bf21
 vendor/bin/hw/android.hardware.audio.service-aidl.mediatek
 vendor/etc/init/android.hardware.audio.service-aidl.mediatek.rc
 vendor/etc/vintf/manifest/android.hardware.audio.effect.service-aidl.xml
@@ -196,21 +196,21 @@ vendor/etc/audio_param/mis_spk_alt1.bin
 
 # Audio configs
 odm/etc/audio/misoundsa_spk_config.bin
-system_ext/etc/a2dp_audio_policy_configuration.xml
-system_ext/etc/a2dp_in_audio_policy_configuration.xml
-system_ext/etc/audio_policy_configuration.xml
-system_ext/etc/audio_policy_configuration_bluetooth_legacy_hal.xml
-system_ext/etc/audio_policy_configuration_stub.xml
-system_ext/etc/audio_policy_engine_configuration.xml
-system_ext/etc/audio_policy_engine_default_stream_volumes.xml
-system_ext/etc/audio_policy_engine_product_strategies.xml
-system_ext/etc/audio_policy_engine_stream_volumes.xml
-system_ext/etc/audio_policy_volumes.xml
-system_ext/etc/bluetooth_audio_policy_configuration.xml
-system_ext/etc/default_volume_tables.xml
-system_ext/etc/hearing_aid_audio_policy_configuration.xml
-system_ext/etc/r_submix_audio_policy_configuration.xml
-system_ext/etc/usb_audio_policy_configuration.xml
+system_ext/etc/a2dp_audio_policy_configuration.xml|0175e5dc38c0b95f2e44a62069e3a5656b6eb97c
+system_ext/etc/a2dp_in_audio_policy_configuration.xml|bab4dac42d8454971d0dabbc9150dae68d716ccb
+system_ext/etc/audio_policy_configuration.xml|39e7b04c4f38514c7a485f333ea652857e57b69a
+system_ext/etc/audio_policy_configuration_bluetooth_legacy_hal.xml|693a9bd8fa42c5be3e9b487edf8401c08fc4f333
+system_ext/etc/audio_policy_configuration_stub.xml|8fe974b4f53aceb9e90c91eadd7efb2f7f8dba1b
+system_ext/etc/audio_policy_engine_configuration.xml|ef0cdc9ac80ab1a14c279e3f73f8a2090f360bda
+system_ext/etc/audio_policy_engine_default_stream_volumes.xml|490d76f7eb26f7594611efc8d14515caa29feaaf
+system_ext/etc/audio_policy_engine_product_strategies.xml|0b7ce7f19e83a9a7b4573ddce2525e11f06fa242
+system_ext/etc/audio_policy_engine_stream_volumes.xml|7efbdc799b3f1f9c154da832caccca936fb53a54
+system_ext/etc/audio_policy_volumes.xml|a02eb652a46e07e37477e3c20294abe190e89134
+system_ext/etc/bluetooth_audio_policy_configuration.xml|c1aef9f730422a5441dbc1d48166f9f9733c1fac
+system_ext/etc/default_volume_tables.xml|fafab91f4a9417041e3f157ce63399f64ae7fe56
+system_ext/etc/hearing_aid_audio_policy_configuration.xml|390dc995d06d95b56844cdd8463ac009b47b8556
+system_ext/etc/r_submix_audio_policy_configuration.xml|8140e8e1cfb8a51ce655bfa7b166845b594a9e6f
+system_ext/etc/usb_audio_policy_configuration.xml|ff1a862db0102d8c6cae81e8de0060243df29bcd
 vendor/etc/a2dp_audio_policy_configuration.xml
 vendor/etc/a2dp_in_audio_policy_configuration.xml
 vendor/etc/audio_effects.xml
@@ -385,10 +385,10 @@ odm/lib64/libremosaiclib.so
 odm/lib64/libsupermoon.so
 odm/lib64/libwa_opticalzoom_fusion.so
 odm/lib64/libwa_widelens_undistort.so;DISABLE_CHECKELF
-system_ext/lib64/vendor.mediatek.hardware.camera.atms-V1-ndk.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.camera.atms@1.0.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.mediatek.hardware.camera.atms-V1-ndk.so;MODULE_SUFFIX=_system_ext|29dea5ce48ed0a277a6ebaa69ad630183afb04df
+system_ext/lib64/vendor.mediatek.hardware.camera.atms@1.0.so;MODULE_SUFFIX=_system_ext|62350552e21714e3570be82de214def50d79e149
+system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so;MODULE_SUFFIX=_system_ext|2dc055607ae32ad69a08ae4beac976ed3dad9fc4
+system_ext/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so;MODULE_SUFFIX=_system_ext|0657359ad2f2bd093540e8eadedc365328f82c83
 vendor/bin/hw/mt6991/camerahalserver;SYMLINK=vendor/bin/hw/camerahalserver
 vendor/etc/init/camerahalserver.rc
 vendor/lib64/android.frameworks.displayservice@1.0.so
@@ -854,13 +854,13 @@ vendor/lib64/vendor.xiaomi.hardware.camera.synthetic-impl.so
 # Camera (application)
 # MiuiCamera 6.5.000250.0 from klimt OS3.0.335.0.XOSMIXM.
 # APK compatibility patches are applied during extraction; sign with platform.
-product/priv-app/MiuiCamera/MiuiCamera.apk
-system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so;MODULE_SUFFIX=_miuicamera
-system_ext/lib64/libcamera_ispinterface_jni.xiaomi.so:system/lib64/libcamera_ispinterface_jni.xiaomi.so;MODULE_SUFFIX=_miuicamera
-system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so;MODULE_SUFFIX=_miuicamera
-system_ext/lib64/libmtkisp_metadata_sys.so:system/lib64/libmtkisp_metadata_sys.so;MODULE_SUFFIX=_miuicamera
-system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so:system/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so;MODULE_SUFFIX=_miuicamera
-system_ext/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so:system/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so;MODULE_SUFFIX=_miuicamera
+product/priv-app/MiuiCamera/MiuiCamera.apk|3ae52303a37b651e3a93ccbc23c81ed94a794cbd|b064fcf9feb9f0888a959c557d93736b52e094df
+system_ext/lib64/libcamera_algoup_jni.xiaomi.so:system/lib64/libcamera_algoup_jni.xiaomi.so;MODULE_SUFFIX=_miuicamera|44db580d7d074f9d5bceaf6f53ed42dd377abbc6
+system_ext/lib64/libcamera_ispinterface_jni.xiaomi.so:system/lib64/libcamera_ispinterface_jni.xiaomi.so;MODULE_SUFFIX=_miuicamera|4248a4eb7a1bbdeb0b33cda972fe247f9f96d948
+system_ext/lib64/libcamera_mianode_jni.xiaomi.so:system/lib64/libcamera_mianode_jni.xiaomi.so;MODULE_SUFFIX=_miuicamera|ae419f06c7316e9bad7ff6688f093c397136d542
+system_ext/lib64/libmtkisp_metadata_sys.so:system/lib64/libmtkisp_metadata_sys.so;MODULE_SUFFIX=_miuicamera|a5d5c1ba500aa1d3f205dcf66e3c0299628983d1
+system_ext/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so:system/lib64/vendor.mediatek.hardware.camera.isphal-V1-ndk.so;MODULE_SUFFIX=_miuicamera|2dc055607ae32ad69a08ae4beac976ed3dad9fc4
+system_ext/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so:system/lib64/vendor.mediatek.hardware.camera.isphal@1.0.so;MODULE_SUFFIX=_miuicamera|0657359ad2f2bd093540e8eadedc365328f82c83
 
 
 # Camera configs
@@ -1587,44 +1587,44 @@ odm/lib64/libsre.so
 odm/lib64/libtruetone.so
 odm/lib64/libvideomode.so
 odm/lib64/vendor.xiaomi.hardware.framemaster-V1-ndk.so
-system_ext/lib/vendor.mediatek.hardware.mms@1.0.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.mms@1.1.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.mms@1.2.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.mms@1.3.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.0.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.1.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.10.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.11.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.12.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.13.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.2.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.3.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.4.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.5.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.6.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.7.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.8.so.hbtf
-system_ext/lib/vendor.mediatek.hardware.pq@2.9.so.hbtf
-system_ext/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.composer_ext@1.0.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.mms@1.0.so
-system_ext/lib64/vendor.mediatek.hardware.mms@1.1.so
-system_ext/lib64/vendor.mediatek.hardware.mms@1.2.so
-system_ext/lib64/vendor.mediatek.hardware.mms@1.3.so
-system_ext/lib64/vendor.mediatek.hardware.pq@2.0.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.1.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.10.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.11.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.12.so
-system_ext/lib64/vendor.mediatek.hardware.pq@2.13.so
-system_ext/lib64/vendor.mediatek.hardware.pq@2.2.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.3.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.4.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.5.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.6.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.7.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.8.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.pq@2.9.so;MODULE_SUFFIX=_system_ext
+system_ext/lib/vendor.mediatek.hardware.mms@1.0.so.hbtf|6509bd42ed5e55f0223fef4e716be05fc8f5f411
+system_ext/lib/vendor.mediatek.hardware.mms@1.1.so.hbtf|0f86024b64a94f4afbd7f2aed3a549b7735ac1cd
+system_ext/lib/vendor.mediatek.hardware.mms@1.2.so.hbtf|32ba73136ff81a83487b06ed57de5dc16a3cbe85
+system_ext/lib/vendor.mediatek.hardware.mms@1.3.so.hbtf|95c6f88a55d182dd5cdfa6d074e0f2cbc63119ac
+system_ext/lib/vendor.mediatek.hardware.pq@2.0.so.hbtf|e0e8d87e86ebe62790909249845343af3b7250cb
+system_ext/lib/vendor.mediatek.hardware.pq@2.1.so.hbtf|1e103909a4881b519b57dade49f4916ee26dda48
+system_ext/lib/vendor.mediatek.hardware.pq@2.10.so.hbtf|13514883e8fc0db99c61ad712bbc0aad1cf189f6
+system_ext/lib/vendor.mediatek.hardware.pq@2.11.so.hbtf|dc53ce31f7bde2c93ee9bb847f1f103ad3aaa46a
+system_ext/lib/vendor.mediatek.hardware.pq@2.12.so.hbtf|7f605a74804a20547e511d5fb98b388c8bf28bbe
+system_ext/lib/vendor.mediatek.hardware.pq@2.13.so.hbtf|e0238057211e5d699364e7a43987f8a76705f3f7
+system_ext/lib/vendor.mediatek.hardware.pq@2.2.so.hbtf|e3d27e8537fd45fbdb561055d5f0fd087573af16
+system_ext/lib/vendor.mediatek.hardware.pq@2.3.so.hbtf|1a766a6204a4a4195f4ebac3094583e9a5dfe44b
+system_ext/lib/vendor.mediatek.hardware.pq@2.4.so.hbtf|832becb42eae2553962c0d74d9248e7c652b4f9e
+system_ext/lib/vendor.mediatek.hardware.pq@2.5.so.hbtf|d9c422efa86dab66d007c260b4f6d8c70a118dee
+system_ext/lib/vendor.mediatek.hardware.pq@2.6.so.hbtf|c53ecd0b88b7805d119681246449e35365bd4893
+system_ext/lib/vendor.mediatek.hardware.pq@2.7.so.hbtf|003761fb65ee2b5cd7215a162dd7c0230c79fd72
+system_ext/lib/vendor.mediatek.hardware.pq@2.8.so.hbtf|3a1eb2064e6a4029a5d0f6655e5a8724c683785d
+system_ext/lib/vendor.mediatek.hardware.pq@2.9.so.hbtf|ac1f9ae26a902539aeb235dd792e8ec65b4a3a48
+system_ext/lib64/vendor.mediatek.hardware.composer_ext-V1-ndk.so;MODULE_SUFFIX=_system_ext|1b7ecdce49a3699a35d6584fd9db6aeab55c871a
+system_ext/lib64/vendor.mediatek.hardware.composer_ext@1.0.so;MODULE_SUFFIX=_system_ext|c084df974c9e55f506f1191f962934c1f59335d1
+system_ext/lib64/vendor.mediatek.hardware.mms@1.0.so|4001bc4940e859bec80ca31b67b513662390992a
+system_ext/lib64/vendor.mediatek.hardware.mms@1.1.so|e88a5d64ad840296155c5ac7cfc159de3d9d473b
+system_ext/lib64/vendor.mediatek.hardware.mms@1.2.so|19fac875c197c92f3f585ca3eb3557fd1acba787
+system_ext/lib64/vendor.mediatek.hardware.mms@1.3.so|4f74bb6a3196ae269ae55fe1911a7265259d6548
+system_ext/lib64/vendor.mediatek.hardware.pq@2.0.so;MODULE_SUFFIX=_system_ext|1504817ab1109e9ab02b3f43a2fe201d6b11fa56
+system_ext/lib64/vendor.mediatek.hardware.pq@2.1.so;MODULE_SUFFIX=_system_ext|6136b5ae17149fd415b988080dbc7024abe2ddd1
+system_ext/lib64/vendor.mediatek.hardware.pq@2.10.so;MODULE_SUFFIX=_system_ext|00f4696f539daecf79750c86e27919ca10ad2d0d
+system_ext/lib64/vendor.mediatek.hardware.pq@2.11.so;MODULE_SUFFIX=_system_ext|bd4b4ec39ff21861c937d045684f88e86447a676
+system_ext/lib64/vendor.mediatek.hardware.pq@2.12.so|e2abf21f05fe320702ef42e52ecf815253c42bfc
+system_ext/lib64/vendor.mediatek.hardware.pq@2.13.so|4455baaf9a65970ca4bd9a20a37b0e701a304dd9
+system_ext/lib64/vendor.mediatek.hardware.pq@2.2.so;MODULE_SUFFIX=_system_ext|36680339ced4fc4f03902d1b5f38952460b71fe8
+system_ext/lib64/vendor.mediatek.hardware.pq@2.3.so;MODULE_SUFFIX=_system_ext|128988e773479e450ac126182e3305a988ecd306
+system_ext/lib64/vendor.mediatek.hardware.pq@2.4.so;MODULE_SUFFIX=_system_ext|7f05b5911118c50da27e2e80d8008781e5eff834
+system_ext/lib64/vendor.mediatek.hardware.pq@2.5.so;MODULE_SUFFIX=_system_ext|51d603586f10644fcb4cffd86b29b9e4c6b43a60
+system_ext/lib64/vendor.mediatek.hardware.pq@2.6.so;MODULE_SUFFIX=_system_ext|9602e7c88ac2f283421d36f9af80af8e6ccd9c28
+system_ext/lib64/vendor.mediatek.hardware.pq@2.7.so;MODULE_SUFFIX=_system_ext|69271b8059ef29b05b8cb90ceec11729f8275e6c
+system_ext/lib64/vendor.mediatek.hardware.pq@2.8.so;MODULE_SUFFIX=_system_ext|f011e47f777fd47eff22d43849b820ad8213106b
+system_ext/lib64/vendor.mediatek.hardware.pq@2.9.so;MODULE_SUFFIX=_system_ext|8f6b77d6e4374975d37961e12514a43dadf3efa6
 vendor/bin/hw/mt6991/android.hardware.graphics.allocator-V2-service-mediatek.mt6991;SYMLINK=vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek,vendor/bin/hw/android.hardware.graphics.allocator-V2-service-mediatek.mt6991
 vendor/bin/hw/android.hardware.graphics.composer@3.2-service
 vendor/bin/hw/android.hardware.graphics.composer@3.3-service
@@ -1638,7 +1638,7 @@ vendor/etc/init/vendor.mediatek.hardware.mms-service.rc
 vendor/etc/init/vendor.mediatek.hardware.pq_aidl-service.rc
 vendor/etc/init/vendor.xiaomi.hardware.displayfeature_aidl-service.rc
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.displayfeature_aidl-service.xml
-vendor/lib64/egl/mt6991/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so
+vendor/lib64/egl/mt6991/libGLES_mali.so;SYMLINK=vendor/lib64/egl/libGLES_mali.so|c868877d092fae263dbbfbe425baa7a911f945a3|c4a9587736646adce8037248430f300b24c5e887
 vendor/lib64/egl/libGLES_meow.so
 vendor/lib64/egl/libMEOW_data.so
 vendor/lib64/egl/libMEOW_gift.so
@@ -1646,11 +1646,11 @@ vendor/lib64/egl/libMEOW_qt.so
 vendor/lib64/egl/libMEOW_trace.so
 vendor/lib64/hw/mt6991/android.hardware.graphics.allocator-V2-mediatek.so;SYMLINK=vendor/lib64/hw/android.hardware.graphics.allocator-V2-mediatek.so
 vendor/lib64/hw/mt6991/vendor.mediatek.hardware.pq_aidl-impl.so;SYMLINK=vendor/lib64/hw/vendor.mediatek.hardware.pq_aidl-impl.so
-vendor/lib64/hw/mt6991/vulkan.mali.so;SYMLINK=vendor/lib64/hw/vulkan.mali.so
+vendor/lib64/hw/mt6991/vulkan.mali.so;SYMLINK=vendor/lib64/hw/vulkan.mali.so|6a23d68e967b7584245b4b51e50bc342733fe8bb
 vendor/lib64/hw/gralloc.default.so
 vendor/lib64/hw/hwcomposer.mtk_common.so
 vendor/lib64/mt6991/arm.graphics-V5-ndk.so;SYMLINK=vendor/lib64/arm.graphics-V5-ndk.so
-vendor/lib64/mt6991/arm.mali.platform-V2-ndk.so;SYMLINK=vendor/lib64/arm.mali.platform-V2-ndk.so
+vendor/lib64/mt6991/arm.mali.platform-V2-ndk.so;SYMLINK=vendor/lib64/arm.mali.platform-V2-ndk.so|11eb22ba9a03cee06abd4c00ffdf003e72055ae1
 vendor/lib64/mt6991/libaalservice.so;SYMLINK=vendor/lib64/libaalservice.so
 vendor/lib64/mt6991/libpqconfig.so;SYMLINK=vendor/lib64/libpqconfig.so
 vendor/lib64/mt6991/libpqparamparser.so;SYMLINK=vendor/lib64/libpqparamparser.so
@@ -1661,7 +1661,7 @@ vendor/lib64/libNoFpsActor.so
 vendor/lib64/libaal_sec.so
 vendor/lib64/libcomposer_ext.so
 vendor/lib64/libdfintf.so
-vendor/lib64/libgpud.so
+vendor/lib64/libgpud.so|f199a5806a964879338aa2698ff0fd24eda5c2bc|72f5d882ba20f1d0a16b884de587d45967870ac1
 vendor/lib64/libgralloc_metadata.so
 vendor/lib64/libgralloctypes_mtk.so
 vendor/lib64/libgz_uree.so
@@ -1691,11 +1691,11 @@ vendor/lib64/vendor.xiaomi.hardware.display.mihwcextension-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.displayfeature_aidl-V2-ndk.so
 
 # Display (Pixelworks)
-system_ext/lib64/vendor.pixelworks.hardware.display@1.0.so
-system_ext/lib64/vendor.pixelworks.hardware.display@1.1.so
-system_ext/lib64/vendor.pixelworks.hardware.display@1.2.so
-system_ext/lib64/vendor.pixelworks.hardware.feature@1.0.so
-system_ext/lib64/vendor.pixelworks.hardware.feature@1.1.so
+system_ext/lib64/vendor.pixelworks.hardware.display@1.0.so|5b427033afac9b7e9a2d6e4bac8f265c135116bc
+system_ext/lib64/vendor.pixelworks.hardware.display@1.1.so|947a70552a1b639a0c78eccb9871abc74baffd87
+system_ext/lib64/vendor.pixelworks.hardware.display@1.2.so|451b33a7843465f10c430efb645449c8bf204135
+system_ext/lib64/vendor.pixelworks.hardware.feature@1.0.so|eeba07bdc4d6ebd141ca0fb9f0774df6ab74eaa6
+system_ext/lib64/vendor.pixelworks.hardware.feature@1.1.so|a83d9a24e51e76e82cd79647473647f8c28302cc
 
 # DRM
 vendor/apex/com.google.android.widevine.nonupdatable.apex
@@ -1710,7 +1710,7 @@ vendor/bin/hw/android.hardware.dumpstate-service.xiaomi
 vendor/lib64/vendor.xiaomi.hardware.blackbox-V1-ndk.so
 
 # eSIM
-mi_ext/product/priv-app/MIUIEsimLPA/MIUIEsimLPA.apk:product/priv-app/MIUIEsimLPA/MIUIEsimLPA.apk;PRESIGNED;SKIPAPKCHECKS
+mi_ext/product/priv-app/MIUIEsimLPA/MIUIEsimLPA.apk:product/priv-app/MIUIEsimLPA/MIUIEsimLPA.apk;PRESIGNED;SKIPAPKCHECKS|0994aae43e5b58e2935fb1388e95dd4d52cb976b
 
 # Face
 odm/etc/vintf/manifest/android.hardware.biometrics.face-v4.xml
@@ -1718,13 +1718,13 @@ odm/etc/vintf/manifest/android.hardware.biometrics.face-v4.xml
 # Fingerprint
 odm/lib64/hw/fingerprint.goodix_fod.so:odm/lib64/hw/fingerprint.goodix_fod.default.so
 odm/lib64/libgf_hal.so
-system_ext/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so;MODULE_SUFFIX=_system_ext|3c301cd7758a277cf9ba1b5b949b1ef9383e9bb3
 vendor/lib64/vendor.xiaomi.hardware.fingerprintextension-V1-ndk.so
 
 # Gatekeeper
-vendor/bin/hw/android.hardware.gatekeeper-service.mitee
-vendor/etc/init/android.hardware.gatekeeper-service.mitee.rc
-vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.mitee.xml
+vendor/bin/hw/android.hardware.gatekeeper-service.mitee|f7e1371a98079562fc63d72d4e13242f04982f16
+vendor/etc/init/android.hardware.gatekeeper-service.mitee.rc|017e21aa51f406613f6eddfd357ed2aa6ead40c8
+vendor/etc/vintf/manifest/android.hardware.gatekeeper-service.mitee.xml|48237588abe5d268aef638f21373cf856c843b44
 
 # GNSS
 vendor/bin/hw/android.hardware.gnss-service.mediatek
@@ -1779,31 +1779,31 @@ vendor/etc/vintf/manifest/vendor.xiaomi.hardware.micharge.xml
 vendor/lib64/vendor.xiaomi.hardware.micharge-V2-ndk.so
 
 # Identity
-vendor/bin/hw/android.hardware.identity-service.mitee@5.0
-vendor/etc/init/android.hardware.identity@5.0-service.mitee.rc
-vendor/etc/vintf/manifest/android.hardware.identity@5.0-service.mitee.xml
+vendor/bin/hw/android.hardware.identity-service.mitee@5.0|52ce5ea4ea8d32e4b8b9f0bd4b00b72ee73a1c04
+vendor/etc/init/android.hardware.identity@5.0-service.mitee.rc|371f968f658ab82696f86181b403a5dc079128f1
+vendor/etc/vintf/manifest/android.hardware.identity@5.0-service.mitee.xml|dcf0078a6de596fa1e6d296e793794d0148b3a28
 
 # IMS
-system_ext/priv-app/ImsService/ImsService.apk
-system_ext/framework/mediatek-common.jar;BOOT_JAR
-system_ext/framework/mediatek-ims-base.jar;BOOT_JAR
-system_ext/framework/mediatek-ims-common.jar;BOOT_JAR
-system_ext/framework/mediatek-ims-extension-plugin.jar
-system_ext/etc/sysconfig/com.mediatek.ims.config.xml
+system_ext/priv-app/ImsService/ImsService.apk|b7cadf26e8f451028b8aef70519a1796f42e8a40
+system_ext/framework/mediatek-common.jar;BOOT_JAR|26a534c04030e896b3ac5aa3da9ebe1fb9a7a550
+system_ext/framework/mediatek-ims-base.jar;BOOT_JAR|8065c8dcf169bdc5904b8722ef5fd51ff4779184
+system_ext/framework/mediatek-ims-common.jar;BOOT_JAR|49b759f4d8534743cf5f93b50921e67a805dfeaf
+system_ext/framework/mediatek-ims-extension-plugin.jar|ce30d436eb7c8440eae6bbd21daa8b1e8c89c567
+system_ext/etc/sysconfig/com.mediatek.ims.config.xml|6899a013c6dfd293b616be7dde19b0f1455ce3a6
 
 # IMS (media)
-system_ext/lib64/libcomutils.so
-system_ext/lib64/libimsma.so
-system_ext/lib64/libimsma_adapt.so
-system_ext/lib64/libimsma_rtp.so
-system_ext/lib64/libimsma_socketwrapper.so
-system_ext/lib64/libmtk_vt_wrapper.so
-system_ext/lib64/libsignal.so
-system_ext/lib64/libsink.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/libsource.so
-system_ext/lib64/libvcodec_cap.so
-system_ext/lib64/libvcodec_capenc.so
-system_ext/lib64/libvt_avsync.so
+system_ext/lib64/libcomutils.so|7e1db9b943175a068d63fd85538a69fd8bed1de7
+system_ext/lib64/libimsma.so|a2b57fbfde0664b5221c6fa8225f269ff53f2916
+system_ext/lib64/libimsma_adapt.so|64cb40cb35e083785387ce05d6777922df85a4b6
+system_ext/lib64/libimsma_rtp.so|7f3024abf449168df189c45e76d012aedf0c9a6c
+system_ext/lib64/libimsma_socketwrapper.so|543f8944dc89c6df889fe99a255571c6a70e8d57
+system_ext/lib64/libmtk_vt_wrapper.so|f2a02750202e7d35580b0ae70c3e63a211748443
+system_ext/lib64/libsignal.so|472235c6cf0e1d7e449f8dae15047c51ef801280
+system_ext/lib64/libsink.so;MODULE_SUFFIX=_system_ext|ba4fbf595e80d064f269d0a0cc5feab5a9e2e214
+system_ext/lib64/libsource.so|bb3e141a303589e1baa51958ebaeb5af6166a6ec
+system_ext/lib64/libvcodec_cap.so|c5c980ba5a1db05415daadc09d4d7c1f008ba741
+system_ext/lib64/libvcodec_capenc.so|cd0c416b1f52a58324c7000df29ce6710d5cfe6f
+system_ext/lib64/libvt_avsync.so|0d4c80a848fa714a681f9bf5297483da6921915a
 
 # IR
 vendor/lib64/hw/consumerir.common.so
@@ -1815,12 +1815,12 @@ odm/bin/hw/android.hardware.lights-service.mediatek
 vendor/lib64/hw/local_time.default.so
 
 # Media
-system_ext/lib64/libged_sys.so
-system_ext/lib64/libgralloc_extra_sys.so
-system_ext/lib64/libsf_cpupolicy.so
-system_ext/lib64/libstagefright_mbrain.so
-system_ext/lib64/libstagefright_wfd_mtk.so
-system_ext/lib64/vendor.mediatek.hardware.graphics-V1-ndk.so
+system_ext/lib64/libged_sys.so|593d3deaeaec3416258ad3005f4c38344b38abeb
+system_ext/lib64/libgralloc_extra_sys.so|7a424bcaceff7f7873d062388190b15b05ec15ee
+system_ext/lib64/libsf_cpupolicy.so|2e097201b8d8d9175967e87c4b441460c021133f
+system_ext/lib64/libstagefright_mbrain.so|16c4f2baf0413bed46c53a17522ca3203b1141ab
+system_ext/lib64/libstagefright_wfd_mtk.so|7b95e78a306d43ce693ec1576cbc3bf87c218250
+system_ext/lib64/vendor.mediatek.hardware.graphics-V1-ndk.so|80f60bc012e52a0ef89fd0f380569a900d3f3772
 vendor/bin/hw/android.hardware.media.c2-mediatek-64b
 vendor/bin/hw/android.hardware.media.c2@1.2-mediatek-64b
 vendor/etc/init/android.hardware.media.c2-mediatek-64b.rc
@@ -1844,9 +1844,9 @@ vendor/lib64/libopencv_core.so
 vendor/lib64/libopencv_imgproc.so
 
 # Media (Dolby)
-system_ext/lib64/libacse.so
-system_ext/lib64/libdolbyacse_jni.so
-system_ext/lib64/libdolbyeffect.so
+system_ext/lib64/libacse.so|9e1860454a13332d139c8c6bb6e3f2295257f159
+system_ext/lib64/libdolbyacse_jni.so|842f46706b06cd647aaa99f14d9d0288bad926f8
+system_ext/lib64/libdolbyeffect.so|eee181d2a0a4d0867727f73c253d643739f4dc4c
 vendor/bin/hw/vendor.dolby.dms.service
 vendor/bin/hw/vendor.dolby.media.c2-default-service-dax
 vendor/bin/hw/vendor.dolby.media.c2-service-vision
@@ -1935,19 +1935,19 @@ vendor/lib64/vendor.xiaomi.hardware.mlipay-V1-ndk.so
 # Permissions
 odm/etc/permissions/com.android.se.xml
 odm/etc/permissions/vendor.hardware.vibratorfeature-permission.xml
-vendor/etc/permissions/android.hardware.identity_credential.mitee.xml
+vendor/etc/permissions/android.hardware.identity_credential.mitee.xml|6391197e9673a6deb7b1d4ab291bbaba978410e2
 vendor/etc/permissions/camera_extensions.xml
 vendor/etc/permissions/com.mediatek.hardware.vow.gva.tflite.xml
 vendor/etc/permissions/com.mediatek.hardware.vow_dsp.xml
 vendor/etc/permissions/com.xiaomi.sensor.xml
 
 # Power
-system_ext/lib64/vendor.mediatek.hardware.mtkpower-V1-ndk.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.mtkpower-V2-ndk.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.mtkpower-V3-ndk.so
-system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.0.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.1.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.2.so;MODULE_SUFFIX=_system_ext
+system_ext/lib64/vendor.mediatek.hardware.mtkpower-V1-ndk.so;MODULE_SUFFIX=_system_ext|d56591af42e231f7cc1993d8967a29192e7de370
+system_ext/lib64/vendor.mediatek.hardware.mtkpower-V2-ndk.so;MODULE_SUFFIX=_system_ext|e0ae31d6c5b9395f4c3f89823edbbdcbd4778f1b
+system_ext/lib64/vendor.mediatek.hardware.mtkpower-V3-ndk.so|b695929c46f1948f2d87e718ba981444457509ec
+system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.0.so;MODULE_SUFFIX=_system_ext|0b365ea88b579ef060cebe7b739007a5ee6b7586
+system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.1.so;MODULE_SUFFIX=_system_ext|7da2feee021313568f594e22bb36093451550b26
+system_ext/lib64/vendor.mediatek.hardware.mtkpower@1.2.so;MODULE_SUFFIX=_system_ext|2520a90052168339e6b46160a46af433ae600c4d
 vendor/bin/hw/vendor.mediatek.hardware.mtkpower-service.mediatek
 vendor/bin/hw/vendor.mediatek.hardware.mtkpower_applist-service.mediatek
 vendor/etc/init/vendor.mediatek.hardware.mtkpower@1.0-init.rc
@@ -1964,7 +1964,7 @@ vendor/lib64/vendor.mediatek.hardware.mtkpower@1.2.so
 vendor/lib64/vendor.mediatek.hardware.mtkpower_applist-V2-ndk.so
 
 # Radio
-system_ext/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so
+system_ext/lib64/vendor.mediatek.hardware.mtkradioex@3.0.so|8d93a240ecf045c8cb05e462008f960ed2c52abc
 vendor/bin/hw/mtkfusionrild
 vendor/bin/hw/vendor.mediatek.hardware.nwk_opt@1.0-service
 vendor/bin/ccci_mdinit
@@ -2007,8 +2007,8 @@ vendor/lib64/vendor.mediatek.hardware.mtkradioex.voice-V1-ndk.so
 vendor/lib64/vendor.mediatek.hardware.nwk_opt_new-V1-ndk.so
 
 # Radio (IMS)
-system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;MODULE_SUFFIX=_system_ext
-system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so
+system_ext/lib64/vendor.mediatek.hardware.videotelephony-V1-ndk.so;MODULE_SUFFIX=_system_ext|c781598969a08c0fdfd0ed62b3ce166b59cfb299
+system_ext/lib64/vendor.mediatek.hardware.videotelephony@1.0.so|8cba9d054bf4bafd32c087afc30822fd7c7f8626
 vendor/bin/ipsec_mon
 vendor/bin/rcs_volte_stack
 vendor/bin/volte_clientapi_ua
@@ -2033,24 +2033,24 @@ vendor/etc/init/android.hardware.secure_element@1.2-service-mediatek.rc
 vendor/lib64/vendor.mediatek.hardware.mtkradioex.sim-V1-ndk.so
 
 # Security
-vendor/bin/hw/android.hardware.security.keymint-service.strongbox.nxp
-vendor/bin/hw/android.hardware.security.keymint@3.0-service.mitee
-vendor/etc/init/android.hardware.security.keymint-service.strongbox.nxp.rc
-vendor/etc/init/android.hardware.security.keymint.mitee@3.0-service.rc
-vendor/etc/permissions/android.hardware.hardware_keystore.jc-strongbox-keymint.nxp.xml
-vendor/etc/vintf/manifest/android.hardware.security.keymint-service.mitee.xml
-vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox.nxp.xml
-vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.mitee.xml
-vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.mitee.xml
-vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox.nxp.xml
-vendor/lib64/lib_android_keymaster_keymint_utils.so:vendor/lib64/lib_android_keymaster_keymint_utils_strongbox.so
-vendor/lib64/libcppbor.so:vendor/lib64/libcppbor_strongbox.so
-vendor/lib64/libcppcose_rkp.so:vendor/lib64/libcppcose_rkp_strongbox.so
-vendor/lib64/libjc_keymint.nxp.so
-vendor/lib64/libjc_keymint_transport.nxp.so
-vendor/lib64/libkeymaster_messages.so:vendor/lib64/libkeymaster_messages_strongbox.so
-vendor/lib64/libkeymaster_portable.so:vendor/lib64/libkeymaster_portable_strongbox.so
-vendor/lib64/libsoft_attestation_cert.so:vendor/lib64/libsoft_attestation_cert_strongbox.so
+vendor/bin/hw/android.hardware.security.keymint-service.strongbox.nxp|719cdc7eb4876aac3715ae882771810baef2fb88|dcf3f7c701526d5038f130c5c718882acca29f60
+vendor/bin/hw/android.hardware.security.keymint@3.0-service.mitee|24af0cdb14c53a99ceecc1f2cbf8b46d03865319|debabc998ed1923ea8a9796a6e95e948bb255eaa
+vendor/etc/init/android.hardware.security.keymint-service.strongbox.nxp.rc|5d23a506eb6ca21faa71617c8f9dc8385d9f1d96|cf349f4a6432ca1a5f42a3520c4a406f5900db73
+vendor/etc/init/android.hardware.security.keymint.mitee@3.0-service.rc|dffaf5dbf9029e6c00e1a0b78c779078743a2be2
+vendor/etc/permissions/android.hardware.hardware_keystore.jc-strongbox-keymint.nxp.xml|3a4f9ca90894f584322fdea470d54341b6dd7614
+vendor/etc/vintf/manifest/android.hardware.security.keymint-service.mitee.xml|60a097a4413ff3de13aec512ecfd62b92fd80548
+vendor/etc/vintf/manifest/android.hardware.security.keymint-service.strongbox.nxp.xml|9621f18b78d5bac6516b726c68f2767ce86c2474
+vendor/etc/vintf/manifest/android.hardware.security.secureclock-service.mitee.xml|7f9ad116029310adc0553ccb635a83ec90394acd
+vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.mitee.xml|fe52a5bd3b70ced62ee51ba295ae80287fc1108e
+vendor/etc/vintf/manifest/android.hardware.security.sharedsecret-service.strongbox.nxp.xml|5524ea178ad5b33a12efde95e362439b2258e7b8
+vendor/lib64/lib_android_keymaster_keymint_utils.so:vendor/lib64/lib_android_keymaster_keymint_utils_strongbox.so|5e09aea8e6115b857280b3d6fd1b1282ebfe7dac|df5d5b6c3296b660daf3e2eb8f74f1bd89fd281b
+vendor/lib64/libcppbor.so:vendor/lib64/libcppbor_strongbox.so|916a2c4cbab10e944be1bd069a7e7142796a8835|c5353e6973f0078e3f98c64d4fe9b754f4ba585c
+vendor/lib64/libcppcose_rkp.so:vendor/lib64/libcppcose_rkp_strongbox.so|78006aa378a606f6ed4fbd8b693a963da14ca047|26e38f94d92f58999de3de2ea543e9147c25609a
+vendor/lib64/libjc_keymint.nxp.so|f88842c39eea69b5626e90f184cda003a9400464|27a00fc06e88ca40dd569f48fe93238c33546963
+vendor/lib64/libjc_keymint_transport.nxp.so|8017c30af3b554c3bf600e9eba15602ea64cd7a6|58a37a0b55fc10e4f50af19c85914844821d4fdc
+vendor/lib64/libkeymaster_messages.so:vendor/lib64/libkeymaster_messages_strongbox.so|8c456ee84a5b1aaae3b33cffb3910e71bdf8da77|68a97c764ab86f52df40cc0e5856e57829da0fd8
+vendor/lib64/libkeymaster_portable.so:vendor/lib64/libkeymaster_portable_strongbox.so|6552c64fd334751f7042d3400d69df183e3128a8|d076f1ba833e29111e1377fef0800dd1699715ba
+vendor/lib64/libsoft_attestation_cert.so:vendor/lib64/libsoft_attestation_cert_strongbox.so|57db5baa504ac50053d566103fa410f673001107|b4543355ff090f968b1d830f23d60bf4fd2515c8
 
 # Sensors
 vendor/lib64/hw/android.hardware.sensors@2.X-subhal-mediatek.so
@@ -2360,10 +2360,10 @@ vendor/firmware/aw8697_haptic.bin
 vendor/firmware/aw8697_rtp_1.bin
 
 # Weaver
-vendor/bin/hw/android.hardware.weaver-service.nxp;MODULE_SUFFIX=_vendor
-vendor/etc/init/android.hardware.weaver-service.nxp.rc
-vendor/etc/vintf/manifest/android.hardware.weaver-service.nxp.xml
-vendor/lib64/ese_weaver.nxp.so
+vendor/bin/hw/android.hardware.weaver-service.nxp;MODULE_SUFFIX=_vendor|ff6e28a3662213d0234161070dfbf66afcd4e177
+vendor/etc/init/android.hardware.weaver-service.nxp.rc|884b53ad3cd06145c521d286de8ef0aecf07be69
+vendor/etc/vintf/manifest/android.hardware.weaver-service.nxp.xml|267695d242a703099009e83f0fb2e235dcb083da
+vendor/lib64/ese_weaver.nxp.so|c347b67636ba349aa460e1c752e93b0b4c05b3cf
 
 # Wi-Fi
 vendor/bin/hw/hostapd;MODULE_SUFFIX=_vendor
@@ -2424,13 +2424,13 @@ odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/default_sensor/mt6991/I
 odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/mt6991/ISP_info.db;MAKE_COPY_RULE_ONLY;SYMLINK=odm/bin/crossbuild/DataSet/SQLiteModule/db/tuning_DB_aov/ISP_info.db
 odm/bin/crossbuild/DataSet/SQLiteModule/db/port_select.db;MAKE_COPY_RULE_ONLY
 odm/bin/hw/mifaced
-odm/bin/hw/miteetuid
+odm/bin/hw/miteetuid|4b8496c4eec1967b103529410ca4fc23674ff119
 odm/bin/hw/vendor.xiaomi.hw.touchfeature-service
 odm/bin/hw/vendor.xiaomi.sensor.citsensorservice.aidl
-odm/bin/SoterProvisioningTool_mitee
+odm/bin/SoterProvisioningTool_mitee|7cc98631324ae66212963ae3188ddecd9703e23d
 odm/bin/idmanager
 odm/bin/mpbe_service
-odm/bin/mtd_mitee
+odm/bin/mtd_mitee|8ece7dcf2971f91fa5b6208cc12f5bc4b0e3b4e9
 odm/bin/setup_fct
 odm/bin/test-nusensors;MODULE_SUFFIX=_vendor
 odm/bin/touch_report_debug
@@ -2477,9 +2477,9 @@ odm/etc/init/lights-mtk-default.rc
 odm/etc/init/miface.rc
 odm/etc/init/miface_start_with_system_boot.rc
 odm/etc/init/mpbe-service.rc
-odm/etc/init/vendor.xiaomi.hardware.aidl.mtdservice-miteeservice.rc
+odm/etc/init/vendor.xiaomi.hardware.aidl.mtdservice-miteeservice.rc|7ba0a2c3f421db8819f93edb6ddbe1a9afc38f87
 odm/etc/init/vendor.xiaomi.hardware.idmanager.rc
-odm/etc/init/vendor.xiaomi.hardware.miteetui.rc
+odm/etc/init/vendor.xiaomi.hardware.miteetui.rc|0abe44b4e95c49100601631764b28028fb159250
 odm/etc/init/vendor.xiaomi.hw.touchfeature-service.rc
 odm/etc/init/vendor.xiaomi.sensor.citsensorservice.aidl.rc
 odm/etc/sems/4LS_M4M-3.1.5.1_iPass_araRules_for_GooglePlay_Wallet_1.0.txt
@@ -2489,7 +2489,7 @@ odm/etc/touch/gameturbotool-fastinput.json
 odm/etc/touch/gameturbotool.json
 odm/etc/vintf/manifest/lights-mtk-default.xml
 odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.aidl.mtdservice.xml
-odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.miteetui.xml
+odm/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.miteetui.xml|ce12b86afa8c1c8b64414af149f16e16b5b29b8f
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.framemaster_aidl-service.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hardware.idmanager.xml
 odm/etc/vintf/manifest/vendor.xiaomi.hw.touchfeature-service.xml
@@ -2514,11 +2514,11 @@ odm/etc/device_sar_config.xml
 odm/etc/df_default.xml
 odm/etc/dsi_o12u_42_02_0a_dsc_cmd_mi.xml
 odm/etc/init.panel_info.sh
-odm/etc/klimt_id_build.prop
-odm/etc/klimt_jp_build.prop
-odm/etc/klimt_ru_build.prop
-odm/etc/klimt_tr_build.prop
-odm/etc/klimt_tw_build.prop
+odm/etc/klimt_id_build.prop|30849f754d8b3f0b2e33b666fb25a5c8accb2207
+odm/etc/klimt_jp_build.prop|959741a263abed21ea95ab2bb1eb11b9f92648b8
+odm/etc/klimt_ru_build.prop|f101bf0739d15d0e6f89f3de70f509af984fb763
+odm/etc/klimt_tr_build.prop|3065486712e5b817db8b8fe6146ba602b9f910fd
+odm/etc/klimt_tw_build.prop|30849f754d8b3f0b2e33b666fb25a5c8accb2207
 odm/etc/me_config.xml
 odm/etc/mimdconfig.json
 odm/etc/o12u_42_02_0a_dsc_cmd_cust_HW_backlight.xml
@@ -2564,15 +2564,15 @@ odm/lib64/libmialgo_ellc.so
 odm/lib64/libmialgo_ie_capture.so
 odm/lib64/libmieventnodewatch.so
 odm/lib64/libmiface.so
-odm/lib64/libmiriskmanager_mitee.so
-odm/lib64/libmlipay_mitee.so
+odm/lib64/libmiriskmanager_mitee.so|7101ae262d39db44f4a762ef57e4a9af37d8deae|9f25100afca3dc86b4d63c83320bb801217c9d18
+odm/lib64/libmlipay_mitee.so|94b831137b802d667d61fe26cd39e28380184854
 odm/lib64/libmpayjoy.so
 odm/lib64/libmpbe_engine.so
 odm/lib64/libmpbe_service.so
 odm/lib64/libmpbe_systrace.so
 odm/lib64/libmpbe_timer.so
 odm/lib64/libmpbe_util.so
-odm/lib64/libmt_mitee.so;DISABLE_DEPS
+odm/lib64/libmt_mitee.so;DISABLE_DEPS|9725ad3cffccb153f78f05bfd76140086ec226d2|17c90533e545a367cd23a8ef6f95ff23271cfbc9
 odm/lib64/libsecid.so
 odm/lib64/libsoter.so
 odm/lib64/libtensorflowlite_touch_c.so
@@ -2586,9 +2586,9 @@ odm/lib64/vendor.xiaomi.hardware.idmanager-V1-ndk.so
 odm/lib64/vendor.xiaomi.hardware.mediaeventgatherservice-V1-ndk.so
 odm/lib64/vendor.xiaomi.hardware.misauth-V1-ndk.so
 odm/lib64/vendor.xiaomi.hardware.mrm-V1-ndk.so
-odm/mitee/ta/123af5d1-d6f5-cc54-f78fa19030b2e76a.ta
-odm/mitee/ta/a3ba6512-6e0e-4065-93165e4a7d04ca08.ta
-odm/mitee/ta/d32d9207-6285-6d86-6cb98eaf46f6b4ec.ta
+odm/mitee/ta/123af5d1-d6f5-cc54-f78fa19030b2e76a.ta|c3daefb8c645073412d138240290551e78c597aa
+odm/mitee/ta/a3ba6512-6e0e-4065-93165e4a7d04ca08.ta|3e5a2e617c915d88808ec287a169ccadf804844d
+odm/mitee/ta/d32d9207-6285-6d86-6cb98eaf46f6b4ec.ta|476ae91fd94648160f5b0405d3091a7c10fd9e65
 odm/vendor/etc/videoCodecCapability.json
 odm/vendor/etc/videobox.json
 vendor/apex/com.android.hardware.cas.apex
@@ -2609,8 +2609,8 @@ vendor/bin/hw/vendor.mediatek.hardware.mmlpq@V1-service
 vendor/bin/hw/vendor.xiaomi.aidl.minet@1.0-service
 vendor/bin/hw/vendor.xiaomi.hardware.cld_aidl-service
 vendor/bin/hw/vendor.xiaomi.hardware.dynamiccameraserver
-vendor/bin/hw/vendor.xiaomi.hardware.fbo-service
-vendor/bin/hw/vendor.xiaomi.hardware.mimd2-service
+vendor/bin/hw/vendor.xiaomi.hardware.fbo-service|a2cea24511ddcfdeef97847b5a7745cf552365fb
+vendor/bin/hw/vendor.xiaomi.hardware.mimd2-service|b2d48d67471c710bfb8bb17b7b20adf94fa3b23f
 vendor/bin/hw/vendor.xiaomi.hardware.miperf2-service
 vendor/bin/hw/vendor.xiaomi.hardware.misys.core-service
 vendor/bin/hw/vendor.xiaomi.hardware.secure_element-service
@@ -2649,7 +2649,7 @@ vendor/bin/dreport
 vendor/bin/dtc_vendor
 vendor/bin/eara_io_service
 vendor/bin/factory
-vendor/bin/ffu
+vendor/bin/ffu|2229e34b94279baf05544f3651f8ac144a9ff522
 vendor/bin/fpsgo
 vendor/bin/frs
 vendor/bin/frs_intf
@@ -2668,7 +2668,7 @@ vendor/bin/meta_tst
 vendor/bin/mibpftest
 vendor/bin/micdb
 vendor/bin/minetd
-vendor/bin/miteelog
+vendor/bin/miteelog|ec6d21e33fcd1154a3bb62eac08d995f3592b5ac
 vendor/bin/mrdump_tool
 vendor/bin/mt6379_nv_icc
 vendor/bin/mtk_lbs_service
@@ -2690,7 +2690,7 @@ vendor/bin/thermal_core
 vendor/bin/thermal_intf
 vendor/bin/touch_boost
 vendor/bin/uart_launcher
-vendor/bin/ufs_utils
+vendor/bin/ufs_utils|ace9d8baafd1f2668f9ddd18d3ce92588ae3cfc5
 vendor/bin/wifi_dump
 vendor/bin/wifitest
 vendor/bin/xiaomi_ir_test
@@ -2726,11 +2726,11 @@ vendor/etc/init/bootperf.rc
 vendor/etc/init/chipinfo_init.rc
 vendor/etc/init/clkmgr_init.rc
 vendor/etc/init/ddr_freq.rc
-vendor/etc/init/ddr_training.rc
+vendor/etc/init/ddr_training.rc|329660f5507936f084d8eb095cef5748a69de00a
 vendor/etc/init/dms-service.rc
 vendor/etc/init/dumpstate-xiaomi.rc
 vendor/etc/init/eara-io-service.rc
-vendor/etc/init/ffu.rc
+vendor/etc/init/ffu.rc|4c8c108d0be2e90ec49c1a22111b3d8d7fea3444
 vendor/etc/init/fpsgo.rc
 vendor/etc/init/gbe.rc
 vendor/etc/init/gpuserv-default.rc
@@ -2755,7 +2755,7 @@ vendor/etc/init/memtrack-mediatek.rc
 vendor/etc/init/mi_ic.rc
 vendor/etc/init/mi_ric.rc
 vendor/etc/init/minetd.rc
-vendor/etc/init/miteelog.rc
+vendor/etc/init/miteelog.rc|60fd987f591f426d07ce8ae42a4469ab47da6b26
 vendor/etc/init/mt6379_nv_icc_init.rc
 vendor/etc/init/mtk_gnss.rc
 vendor/etc/init/mtk_lbs_service.rc
@@ -2767,7 +2767,7 @@ vendor/etc/init/netdagent.rc
 vendor/etc/init/networksetting.rc
 vendor/etc/init/secure_element-service.rc
 vendor/etc/init/slad.rc
-vendor/etc/init/tee-supplicant.rc
+vendor/etc/init/tee-supplicant.rc|97834edaf460639d2784bab4ad6de3dd071b5c4a
 vendor/etc/init/thermal-mediatek.rc
 vendor/etc/init/touch_boost.rc
 vendor/etc/init/vendor.mediatek.hardware.aee@1.1-service.rc
@@ -2775,8 +2775,8 @@ vendor/etc/init/vendor.mediatek.hardware.aee@V1-service.rc
 vendor/etc/init/vendor.mediatek.hardware.mmlpq@V1-service.rc
 vendor/etc/init/vendor.xiaomi.aidl.minet@1.0-service.rc
 vendor/etc/init/vendor.xiaomi.hardware.cld_aidl-service.rc
-vendor/etc/init/vendor.xiaomi.hardware.fbo-service.rc
-vendor/etc/init/vendor.xiaomi.hardware.mimd2-service.rc
+vendor/etc/init/vendor.xiaomi.hardware.fbo-service.rc|2f76ed7dab66800a2420944c050bc1f96824ff17
+vendor/etc/init/vendor.xiaomi.hardware.mimd2-service.rc|b60120f65e6a2fc1e7c67ebdf904ff842474009c
 vendor/etc/init/vendor.xiaomi.hardware.miperf2-service.rc
 vendor/etc/init/vendor.xiaomi.hardware.misys.core-service.rc
 vendor/etc/init/vendor.xiaomi.hardware.videoservice-service.rc
@@ -3073,7 +3073,7 @@ vendor/etc/vintf/manifest/manifest_mtkblackbox.xml
 vendor/etc/vintf/manifest/manifest_mtkgpuserv.xml
 vendor/etc/vintf/manifest/manifest_uievent.xml
 vendor/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.cld_aidl.xml
-vendor/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.fbo.xml
+vendor/etc/vintf/manifest/manifest_vendor.xiaomi.hardware.fbo.xml|42e83679145f21e02eb7f3d035027c68157847c3
 vendor/etc/vintf/manifest/mapper.mediatek.xml
 vendor/etc/vintf/manifest/memtrack-mediatek.xml
 vendor/etc/vintf/manifest/mtk_lbs_service.xml
@@ -3083,7 +3083,7 @@ vendor/etc/vintf/manifest/power-mediatek.xml
 vendor/etc/vintf/manifest/thermal-mediatek.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.aidlbgservice-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.dynamiccameraserver.xml
-vendor/etc/vintf/manifest/vendor.xiaomi.hardware.mimd2-service.xml
+vendor/etc/vintf/manifest/vendor.xiaomi.hardware.mimd2-service.xml|1543e90e2a21da1926f54a3ed73921c5f6010b2c
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.miperf2-service.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.common.xml
 vendor/etc/vintf/manifest/vendor.xiaomi.hardware.misys.core.xml
@@ -3265,7 +3265,7 @@ vendor/firmware/gt9916k_firmware_6991v01.bin
 vendor/firmware/gt9916r_cfg_6991v01.bin
 vendor/firmware/gt9916r_firmware_6991v01.bin
 vendor/firmware/haptic_config.bin
-vendor/firmware/mali_csffw.bin
+vendor/firmware/mali_csffw.bin|292f3a282ebd2bac7978ff94a50c4d13b780a471
 vendor/firmware/mt6627_fm_v1_coeff.bin
 vendor/firmware/mt6627_fm_v1_patch.bin
 vendor/firmware/mt6630_fm_v1_coeff.bin
@@ -3315,11 +3315,11 @@ vendor/lib64/mt6991/libaidepth_tuning.so;SYMLINK=vendor/lib64/libaidepth_tuning.
 vendor/lib64/mt6991/libaiseg_model.so;SYMLINK=vendor/lib64/libaiseg_model.so
 vendor/lib64/mt6991/libarm_egl_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_egl_properties_sysprop.so
 vendor/lib64/mt6991/libarm_gralloc_properties_sysprop.so;SYMLINK=vendor/lib64/libarm_gralloc_properties_sysprop.so
-vendor/lib64/mt6991/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libarm_mali_config_sysprops.so
+vendor/lib64/mt6991/libarm_mali_config_sysprops.so;SYMLINK=vendor/lib64/libarm_mali_config_sysprops.so|48a5d794603ac52616763d26c211a6019fc1e0a0
 vendor/lib64/mt6991/libcam.hal3a.cctsvr.v4l2.so;SYMLINK=vendor/lib64/libcam.hal3a.cctsvr.v4l2.so
 vendor/lib64/mt6991/libccd.so;SYMLINK=vendor/lib64/libccd.so
 vendor/lib64/mt6991/libdre.so;SYMLINK=vendor/lib64/libdre.so
-vendor/lib64/mt6991/libgpudataproducer.so;SYMLINK=vendor/lib64/libgpudataproducer.so
+vendor/lib64/mt6991/libgpudataproducer.so;SYMLINK=vendor/lib64/libgpudataproducer.so|19a065e35810c48660e6fb34c247054ad7aa224b
 vendor/lib64/mt6991/libhdr10plusvideo.so;SYMLINK=vendor/lib64/libhdr10plusvideo.so
 vendor/lib64/mt6991/libhdrvideo.so;SYMLINK=vendor/lib64/libhdrvideo.so
 vendor/lib64/mt6991/libimgsys_daemon.so;SYMLINK=vendor/lib64/libimgsys_daemon.so
@@ -3439,7 +3439,7 @@ vendor/lib64/libfvaudio.so
 vendor/lib64/libgpu_aux.so
 vendor/lib64/libgwsdv2-ril.so
 vendor/lib64/libgwsdv3-ril.so
-vendor/lib64/libgz_gp_client.so
+vendor/lib64/libgz_gp_client.so|1f5bd633409e2be4a564a15c076dc463f47cb4fd
 vendor/lib64/libhfmanagerwrapper.so
 vendor/lib64/libicd_decoder.so
 vendor/lib64/libimgsys_osal.so
@@ -3519,7 +3519,7 @@ vendor/lib64/libaudioutils.so:vendor/lib64/libaudioutils_vendor.so
 vendor/lib64/libtinyxml2.so:vendor/lib64/libtinyxml2_vendor.so
 vendor/lib64/libjpegdecoder.so:vendor/lib64/libjpegdecoder_vendor.so
 vendor/lib64/libjpegencoder.so:vendor/lib64/libjpegencoder_vendor.so
-vendor/lib64/libgui.so:vendor/lib64/libgui_vendor.so
+vendor/lib64/libgui.so:vendor/lib64/libgui_vendor.so|4ee611423702330cd45871d76f252a9c486b2fbc|6ee479368c2fd0c92f7049307f5c40e1c74454b3
 vendor/lib64/libui.so:vendor/lib64/libui_vendor.so
 vendor/lib64/libultrahdr.so:vendor/lib64/libultrahdr_vendor.so
 vendor/lib64/libpcap.so:vendor/lib64/libpcap_vendor.so
@@ -3549,7 +3549,7 @@ vendor/lib64/libvcodecdrv_header_stub.so
 vendor/lib64/libvia-ril.so
 vendor/lib64/libviamipc-ril.so
 vendor/lib64/libvideoserviceclientimpl_vendor.so
-vendor/lib64/libvideoserviceutils.so
+vendor/lib64/libvideoserviceutils.so|5b252c6d59a1cb5cd92e3b3eb4b48afd4dc2122b|cc3517d10f4f0966e60ae6bb10daaacfdedcd828
 vendor/lib64/libvividhdr.so
 vendor/lib64/libvow_ap_test_aa.so
 vendor/lib64/libvow_ap_test_dd.so
@@ -3615,13 +3615,13 @@ vendor/lib64/vendor.xiaomi.hardware.batteryantiaging-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.camera.companion-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.camera.companion-impl.so
 vendor/lib64/vendor.xiaomi.hardware.cld_aidl-V1-ndk.so
-vendor/lib64/vendor.xiaomi.hardware.fbo-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.fbo-V1-ndk.so|ee251281a94f4bf5a884045e272d88fd8a63d7b7
 vendor/lib64/vendor.xiaomi.hardware.fx.tunnel-V1-ndk.so
-vendor/lib64/vendor.xiaomi.hardware.mimd2-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.mimd2-V1-ndk.so|88e7cfd7b4c43fe6bcd871897ee884ab3e70f4e4
 vendor/lib64/vendor.xiaomi.hardware.miperf2-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.common-V3-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.misys.core-V1-ndk.so
-vendor/lib64/vendor.xiaomi.hardware.miteetui-V1-ndk.so
+vendor/lib64/vendor.xiaomi.hardware.miteetui-V1-ndk.so|6dad8fc5ce1325105aaca082074b22b862bc0adb
 vendor/lib64/vendor.xiaomi.hardware.mpayjoyca-V1-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.mtkblackbox-V2-ndk.so
 vendor/lib64/vendor.xiaomi.hardware.soterservice-V1-ndk.so
@@ -3631,19 +3631,19 @@ vendor/lib64/vendor.xiaomi.hw.touchfeature-V1-ndk.so
 vendor/lib64/vendor.xiaomi.sensor.citsensorservice-V1-ndk.so
 vendor/lib64/vpp_hdrmeta_handler_plugin.so
 vendor/lib64/xiaomi.system.hypsys.common-V1-ndk.so
-vendor/mitee/ta/2e8fade5-0c7a-46cc-810e6468baee66b9.ta
-vendor/mitee/ta/377ee4e8-af0e-474f-a9d636a9268fe85c.ta
-vendor/mitee/ta/4d573443-6a56-4272-ac6f2425af9ef9bb.ta
-vendor/mitee/ta/4e4ad239-24a4-42ac-941eec18e072750c.ta
-vendor/mitee/ta/68bcd09d-4101-4c0a-9552ed0af9ae16b2.ta
-vendor/mitee/ta/86f623f6-a299-4dfd-b560ffd3e5a62c29.ta
-vendor/mitee/ta/88ce8e6b-8646-4092-bb78faf5b55ff4df.ta
-vendor/mitee/ta/8aaaf201-2460-0000-7143fe4f7c823c80.ta
-vendor/mitee/ta/8aaaf201-2460-0000-aabbccdd00000006.ta
-vendor/mitee/ta/9811c1f6-47e3-5cea-ae6ef62ba433c4fd.ta
-vendor/mitee/ta/a734eed9-d6a1-4244-aa507c99719e7b7f.ta
-vendor/mitee/ta/dba51a17-0563-11e7-93b16fa7b0071a51.ta
-vendor/mitee/ta/e97c270e-a5c4-4c58-bcd3384a2fa2539e.ta
+vendor/mitee/ta/2e8fade5-0c7a-46cc-810e6468baee66b9.ta|dc45023ed805b9e7edd348bf6cc4485ee8c278d9
+vendor/mitee/ta/377ee4e8-af0e-474f-a9d636a9268fe85c.ta|df032e811c2dd6caf5049cd20b7d7a0abdedf746
+vendor/mitee/ta/4d573443-6a56-4272-ac6f2425af9ef9bb.ta|d4f7aaa4c133badc166178801c2194fdbcc3d826
+vendor/mitee/ta/4e4ad239-24a4-42ac-941eec18e072750c.ta|30236c3df7ec0e89b352ba4d513a8a72861a627d
+vendor/mitee/ta/68bcd09d-4101-4c0a-9552ed0af9ae16b2.ta|8d78af8bcab2d5d7beb58cdeb3a7ba432ba4baa7
+vendor/mitee/ta/86f623f6-a299-4dfd-b560ffd3e5a62c29.ta|994072a03d977bd3b963532a78fd0001e6a1f785
+vendor/mitee/ta/88ce8e6b-8646-4092-bb78faf5b55ff4df.ta|94ae1b3e52163dd68ebb551f36e95aac720bb33c
+vendor/mitee/ta/8aaaf201-2460-0000-7143fe4f7c823c80.ta|26f4f745740790dcc045045f2b8d29099b26ca18
+vendor/mitee/ta/8aaaf201-2460-0000-aabbccdd00000006.ta|0bbc9f5be88c061f568332f6221dd62244f2b517
+vendor/mitee/ta/9811c1f6-47e3-5cea-ae6ef62ba433c4fd.ta|926bc3f625fd1da6f26532994aecd269d446d454
+vendor/mitee/ta/a734eed9-d6a1-4244-aa507c99719e7b7f.ta|6bf0e41ce4318425b8c9d8416199d1fb0ee133bd
+vendor/mitee/ta/dba51a17-0563-11e7-93b16fa7b0071a51.ta|ead4eb2f89eb1010918350f26fbe02e5f185856c
+vendor/mitee/ta/e97c270e-a5c4-4c58-bcd3384a2fa2539e.ta|2686c13c873438ac5939b9ba165387ecfe6f0625
 vendor/priv-app/GpuGameDriver.mt6991/GpuGameDriver.mt6991.apk
 vendor/res/images/lcd_test_00.png
 vendor/res/images/lcd_test_01.png
